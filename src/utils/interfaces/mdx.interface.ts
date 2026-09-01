@@ -1,5 +1,3 @@
-export type TPostType = "writing" | "note";
-
 export interface IMetadata {
   title: string;
   date: string;
@@ -25,6 +23,13 @@ export interface ITocItem {
 
 export interface IPost {
   metadata: IMetadata;
+  /** 작성 연도 (metadata.date에서 추출) */
+  year: string;
   slug: string;
   content: string;
+}
+
+export interface IPostsByYear {
+  year: string;
+  posts: IPost[];
 }

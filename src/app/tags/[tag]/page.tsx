@@ -1,7 +1,6 @@
-import SubTitle from "@/components/common/SubTitle";
 import Title from "@/components/common/Title";
 import SubHeader from "@/components/layout/SubHeader";
-import ArchivePostItem from "@/components/post/ArchivePostItem";
+import PostsByYear from "@/components/post/PostsByYear";
 import TagList from "@/components/post/TagList";
 import { getTagLabel } from "@/utils/const/tag.const";
 import { getPosts, getPostsByTag, getTags } from "@/utils/mdx.utils";
@@ -51,16 +50,9 @@ export default function Page({ params }: ITagPageProps) {
         className="mb-[3rem]"
       />
 
-      <SubTitle>{posts.length}개의 글</SubTitle>
-      <div className="flex flex-col space-y-[0.5rem] md:space-y-[1rem]">
-        {posts
-          .sort((a, b) =>
-            new Date(a.metadata.date) > new Date(b.metadata.date) ? -1 : 1,
-          )
-          .map((post) => (
-            <ArchivePostItem key={`tag_post_${post.slug}`} post={post} />
-          ))}
-      </div>
+      <p className="mb-[1rem] text-sm text-gray-4">{posts.length}개의 글</p>
+
+      <PostsByYear posts={posts} />
     </section>
   );
 }

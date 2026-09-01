@@ -1,7 +1,14 @@
 import fs from "fs";
 import matter from "gray-matter";
 import path from "path";
-import { IMetadata, IPost, ITag, TPostType } from "./interfaces/mdx.interface";
+import {
+  IMetadata,
+  IPost,
+  IPostsByYear,
+  ITag,
+} from "./interfaces/mdx.interface";
+
+const POST_DIR = path.join(process.cwd(), "post");
 
 interface ParsedFrontmatter {
   metadata: IMetadata;
@@ -44,63 +51,57 @@ function readMDXFile(filePath: string): ParsedFrontmatter {
   return parseFrontmatter(rawContent);
 }
 
-function getMDXData(dir: string): IPost[] {
-  const mdxFiles = getMDXFiles(dir);
+/** 최신 글이 먼저 오도록 정렬한다 */
+function sortByDateDesc(posts: IPost[]): IPost[] {
+  return [...posts].sort((a, b) =>
+    new Date(a.metadata.date) > new Date(b.metadata.date) ? -1 : 1,
+  );
+}
 
-  return mdxFiles.map((file) => {
-    const { metadata, content } = readMDXFile(path.join(dir, file));
+export function getPosts(): IPost[] {
+  const posts = getMDXFiles(POST_DIR).map((file) => {
+    const { metadata, content } = readMDXFile(path.join(POST_DIR, file));
     const slug = path.basename(file, path.extname(file));
-    const year = metadata.date.slice(0, 4);
 
     return {
       metadata,
-      year,
+      year: metadata.date.slice(0, 4),
       slug,
       content,
     };
   });
-}
 
-export function getPosts(type?: TPostType): IPost[] {
-  let mdxData: IPost[] = [];
-
-  if (type) {
-    mdxData = getMDXData(path.join(process.cwd(), "post", type));
-  } else {
-    // type이 주어지지 않은 경우 "post" 폴더 내 모든 하위 폴더에서 데이터 검색
-    const postDir = path.join(process.cwd(), "post");
-
-    // 모든 하위 폴더 가져오기
-    const allTypes = fs.readdirSync(postDir);
-
-    allTypes.forEach((folder) => {
-      const folderData = getMDXData(path.join(postDir, folder));
-      mdxData = mdxData.concat(folderData);
-    });
-  }
-
-  return mdxData;
+  return sortByDateDesc(posts);
 }
 
 export function getPost(slug: string): IPost | null {
-  const postDir = path.join(process.cwd(), "post");
-  // 모든 하위 폴더 가져오기
-  const allTypes = fs.readdirSync(postDir);
+  const filePath = path.join(POST_DIR, `${slug}.mdx`);
 
-  for (const folder of allTypes) {
-    const filePath = path.join(postDir, folder, `${slug}.mdx`);
-
-    if (fs.existsSync(filePath)) {
-      const { metadata, content } = readMDXFile(filePath);
-      return {
-        metadata,
-        slug,
-        content,
-      };
-    }
+  if (!fs.existsSync(filePath)) {
+    return null;
   }
 
-  return null;
+  const { metadata, content } = readMDXFile(filePath);
+
+  return {
+    metadata,
+    year: metadata.date.slice(0, 4),
+    slug,
+    content,
+  };
+}
+
+/** 글을 연도별로 묶어 최근 연도부터 반환한다 */
+export function groupPostsByYear(posts: IPost[]): IPostsByYear[] {
+  const yearMap = new Map<string, IPost[]>();
+
+  sortByDateDesc(posts).forEach((post) => {
+    yearMap.set(post.year, [...(yearMap.get(post.year) ?? []), post]);
+  });
+
+  return [...yearMap.entries()]
+    .map(([year, yearPosts]) => ({ year, posts: yearPosts }))
+    .sort((a, b) => Number(b.year) - Number(a.year));
 }
 
 /** 전체 글에서 쓰인 태그를 글 수가 많은 순으로 반환한다 */
