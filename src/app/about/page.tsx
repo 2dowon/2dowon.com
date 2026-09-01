@@ -1,25 +1,119 @@
+import Divider from "@/components/common/Divider";
+import LinkExternal from "@/components/common/LinkExternal";
+import SubTitle from "@/components/common/SubTitle";
 import Title from "@/components/common/Title";
 import SubHeader from "@/components/layout/SubHeader";
-import Link from "next/link";
+import Image from "next/image";
+import {
+  activities,
+  careers,
+  educations,
+  projects,
+  skills,
+  type IHistoryItem,
+} from "./resume.const";
 
-const page = () => {
+export const metadata = {
+  title: "About",
+  description: "이도원, 프론트엔드 개발자",
+};
+
+const HistoryList = ({ items }: { items: IHistoryItem[] }) => {
   return (
-    <div className="mx-[1rem] pc:mx-auto pc:w-[50rem]">
-      <SubHeader />
-
-      <Title>2dowon</Title>
-      <div>
-        <p>Frontend Developer</p>
-        <p>깊이 파기 위해 넓게 삽질하고 있습니다.</p>
-      </div>
-      <Link
-        href="https://sneaky-dewberry-efa.notion.site/Dowon-Lee-5d8a2bc7a6234b63ad24abfd895ee4e9?pvs=74"
-        className="text-base text-gray-4"
-      >
-        More about me →
-      </Link>
-    </div>
+    <ul className="space-y-[0.5rem] text-base leading-relaxed">
+      {items.map(({ period, content }) => (
+        <li key={content} className="flex flex-wrap gap-x-[0.7rem]">
+          <span className="shrink-0 text-gray-4">{period}</span>
+          <span>{content}</span>
+        </li>
+      ))}
+    </ul>
   );
 };
 
-export default page;
+const Page = () => {
+  return (
+    <section className="mx-[1rem] mb-[10rem] pc:mx-auto pc:w-[50rem]">
+      <SubHeader />
+
+      <Title>이도원</Title>
+
+      <p className="text-base font-semibold leading-relaxed">
+        Frontend Developer · Seoul
+      </p>
+
+      <Divider className="my-[3rem]" />
+
+      <SubTitle>Careers</SubTitle>
+      <ul className="space-y-[1.2rem]">
+        {careers.map((career) => (
+          <li key={career.company} className="flex gap-x-[0.7rem]">
+            <Image
+              src={career.companyLogo}
+              alt={`${career.company} 로고`}
+              width={28}
+              height={28}
+              className="mt-[0.2rem] h-[1.75rem] w-[1.75rem] shrink-0 rounded-[0.5rem]"
+            />
+            <div>
+              <div className="flex flex-wrap items-baseline gap-x-[0.5rem]">
+                <h3 className="text-lg font-semibold">
+                  <LinkExternal href={career.companyLink}>
+                    {career.company}
+                  </LinkExternal>
+                </h3>
+                <span className="text-base text-gray-4">{career.role}</span>
+                <span className="text-sm text-gray-4">{career.period}</span>
+              </div>
+              <p className="text-base leading-relaxed">{career.summary}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <Divider className="my-[3rem]" />
+
+      <SubTitle>Projects</SubTitle>
+      <ul className="space-y-[1.2rem]">
+        {projects.map((project) => (
+          <li key={project.title}>
+            <div className="flex flex-wrap items-baseline gap-x-[0.5rem]">
+              <h3 className="text-lg font-semibold">
+                {project.titleLink ? (
+                  <LinkExternal href={project.titleLink}>
+                    {project.title}
+                  </LinkExternal>
+                ) : (
+                  project.title
+                )}
+              </h3>
+              <span className="text-sm text-gray-4">{project.period}</span>
+            </div>
+            <p className="text-base leading-relaxed">{project.description}</p>
+          </li>
+        ))}
+      </ul>
+
+      <Divider className="my-[3rem]" />
+
+      <SubTitle>Skills</SubTitle>
+      <ul className="space-y-[0.3rem] text-base leading-relaxed">
+        {skills.map((skill) => (
+          <li key={skill}>{skill}</li>
+        ))}
+      </ul>
+
+      <Divider className="my-[3rem]" />
+
+      <SubTitle>Activities</SubTitle>
+      <HistoryList items={activities} />
+
+      <Divider className="my-[3rem]" />
+
+      <SubTitle>Education</SubTitle>
+      <HistoryList items={educations} />
+    </section>
+  );
+};
+
+export default Page;

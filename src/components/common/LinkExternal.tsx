@@ -14,7 +14,7 @@ const LinkExternal = ({
   return (
     <Link
       href={href}
-      className={cn("text-primary transition hover:text-secondary", className)}
+      className={cn("text-primary transition hover:opacity-60", className)}
       target="_blank"
       rel="noopener noreferrer"
     >
