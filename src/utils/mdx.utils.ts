@@ -1,33 +1,38 @@
 import fs from "fs";
+import matter from "gray-matter";
 import path from "path";
-import { IMetadata, IPost, TPostType } from "./interfaces/mdx.interface";
+import { IMetadata, IPost, ITag, TPostType } from "./interfaces/mdx.interface";
 
 interface ParsedFrontmatter {
   metadata: IMetadata;
   content: string;
 }
 
+/** 프론트매터의 tags를 항상 문자열 배열로 정규화한다 (배열 · 쉼표 문자열 모두 허용) */
+function normalizeTags(value: unknown): string[] | undefined {
+  const rawTags = Array.isArray(value)
+    ? value
+    : typeof value === "string"
+      ? value.split(",")
+      : [];
+
+  const tags = rawTags
+    .map((tag) => String(tag).trim().toLowerCase())
+    .filter(Boolean);
+
+  return tags.length > 0 ? Array.from(new Set(tags)) : undefined;
+}
+
 function parseFrontmatter(fileContent: string): ParsedFrontmatter {
-  const frontmatterRegex = /---\s*([\s\S]*?)\s*---/;
-  const match = frontmatterRegex.exec(fileContent);
+  const { data, content } = matter(fileContent);
 
-  if (!match) {
-    throw new Error("Invalid frontmatter format");
-  }
-
-  const frontMatterBlock = match[1];
-  const content = fileContent.replace(frontmatterRegex, "").trim();
-  const frontMatterLines = frontMatterBlock.trim().split("\n");
-  const metadata: Partial<IMetadata> = {};
-
-  frontMatterLines.forEach((line) => {
-    const [key, ...valueArr] = line.split(": ");
-    let value = valueArr.join(": ").trim();
-    value = value.replace(/^['"](.*)['"]$/, "$1"); // Remove quotes
-    metadata[key.trim() as keyof IMetadata] = value;
-  });
-
-  return { metadata: metadata as IMetadata, content };
+  return {
+    metadata: {
+      ...data,
+      tags: normalizeTags(data.tags),
+    } as IMetadata,
+    content: content.trim(),
+  };
 }
 
 function getMDXFiles(dir: string): string[] {
@@ -96,4 +101,23 @@ export function getPost(slug: string): IPost | null {
   }
 
   return null;
+}
+
+/** 전체 글에서 쓰인 태그를 글 수가 많은 순으로 반환한다 */
+export function getTags(): ITag[] {
+  const countMap = new Map<string, number>();
+
+  getPosts().forEach(({ metadata }) => {
+    metadata.tags?.forEach((tag) => {
+      countMap.set(tag, (countMap.get(tag) ?? 0) + 1);
+    });
+  });
+
+  return [...countMap.entries()]
+    .map(([name, count]) => ({ name, count }))
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+}
+
+export function getPostsByTag(tag: string): IPost[] {
+  return getPosts().filter(({ metadata }) => metadata.tags?.includes(tag));
 }

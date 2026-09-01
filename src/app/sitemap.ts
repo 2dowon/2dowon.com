@@ -1,5 +1,5 @@
 import { baseUrl } from "@/utils/const/url.const";
-import { getPosts } from "@/utils/mdx.utils";
+import { getPosts, getTags } from "@/utils/mdx.utils";
 
 export default async function sitemap() {
   let posts = getPosts().map((post) => ({
@@ -7,10 +7,15 @@ export default async function sitemap() {
     lastModified: post.metadata.date,
   }));
 
+  let tags = getTags().map(({ name }) => ({
+    url: `${baseUrl}/tags/${encodeURIComponent(name)}`,
+    lastModified: new Date().toISOString().split("T")[0],
+  }));
+
   let routes = ["", "/archives", "/about"].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date().toISOString().split("T")[0],
   }));
 
-  return [...routes, ...posts];
+  return [...routes, ...tags, ...posts];
 }

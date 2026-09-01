@@ -4,6 +4,7 @@ import "@/styles/prose.css";
 import Giscus from "@/components/Giscus";
 import CustomMDX from "@/components/mdx/CustomMdx";
 import TableOfContents from "@/components/post/TableOfContents";
+import TagList from "@/components/post/TagList";
 import { baseUrl } from "@/utils/const/url.const";
 import { formatDate } from "@/utils/date.util";
 import { getPost, getPosts } from "@/utils/mdx.utils";
@@ -65,7 +66,7 @@ export default async function PostPage({ params }: IPostPageProps) {
   const { slug } = params;
   const post = getPost(slug);
   const { metadata, content } = post ?? {};
-  const { title = "", date = "" } = metadata ?? {};
+  const { title = "", date = "", tags = [] } = metadata ?? {};
 
   if (!post) {
     notFound();
@@ -81,6 +82,8 @@ export default async function PostPage({ params }: IPostPageProps) {
         <p className="pc:text-md mt-[0.5rem] text-sm text-zinc-600 dark:text-gray-200 pc:mt-[1rem]">
           {formatDate(date)}
         </p>
+
+        <TagList tags={tags} className="mt-[0.7rem]" />
       </div>
 
       <TableOfContents items={tableOfContents} />
