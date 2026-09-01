@@ -24,7 +24,6 @@ export const siteConfig = {
       path: "/about",
     },
   ],
-  snippetTags: ["git"],
 };
 
 // export const seoConfig: DefaultSeoProps = {
