@@ -1,12 +1,7 @@
 import fs from "fs";
 import matter from "gray-matter";
 import path from "path";
-import {
-  IMetadata,
-  IPost,
-  IPostsByYear,
-  ITag,
-} from "./interfaces/mdx.interface";
+import { IMetadata, IPost, ITag } from "./interfaces/mdx.interface";
 
 const POST_DIR = path.join(process.cwd(), "post");
 
@@ -65,7 +60,6 @@ export function getPosts(): IPost[] {
 
     return {
       metadata,
-      year: metadata.date.slice(0, 4),
       slug,
       content,
     };
@@ -85,23 +79,9 @@ export function getPost(slug: string): IPost | null {
 
   return {
     metadata,
-    year: metadata.date.slice(0, 4),
     slug,
     content,
   };
-}
-
-/** 글을 연도별로 묶어 최근 연도부터 반환한다 */
-export function groupPostsByYear(posts: IPost[]): IPostsByYear[] {
-  const yearMap = new Map<string, IPost[]>();
-
-  sortByDateDesc(posts).forEach((post) => {
-    yearMap.set(post.year, [...(yearMap.get(post.year) ?? []), post]);
-  });
-
-  return [...yearMap.entries()]
-    .map(([year, yearPosts]) => ({ year, posts: yearPosts }))
-    .sort((a, b) => Number(b.year) - Number(a.year));
 }
 
 /** 전체 글에서 쓰인 태그를 글 수가 많은 순으로 반환한다 */
