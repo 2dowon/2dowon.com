@@ -9,6 +9,7 @@ import remarkGfm from "remark-gfm";
 import remarkUnwrapImages from "remark-unwrap-images";
 import Callout from "./Callout";
 import CustomCode from "./CustomCode";
+import CustomImage from "./CustomImage";
 import CustomLink from "./CustomLink";
 
 /** `## \`code\` 제목`처럼 인라인 요소가 섞인 헤딩에서도 순수 텍스트만 뽑아낸다. */
@@ -59,6 +60,7 @@ const components: MDXComponents = {
   h5: createHeading(5),
   h6: createHeading(6),
   a: CustomLink,
+  img: CustomImage,
   pre: CustomCode,
   hr: ({ ...props }: React.HTMLAttributes<HTMLHRElement>) => (
     <hr aria-orientation="horizontal" {...props} className="my-[3rem]" />
