@@ -1,15 +1,15 @@
 import { slugify } from "@/utils/toc.util";
+import { evaluate } from "@mdx-js/mdx";
 import { MDXComponents } from "mdx/types";
-import { MDXRemote } from "next-mdx-remote/rsc";
 import { createElement, isValidElement, type ReactNode } from "react";
-import rehypeAutolinkHeadings from "rehype-autolink-headings";
+import * as runtime from "react/jsx-runtime";
 import rehypePrettyCode, { type Options } from "rehype-pretty-code";
-import rehypeSlug from "rehype-slug";
 import remarkBreaks from "remark-breaks";
 import remarkGfm from "remark-gfm";
 import remarkUnwrapImages from "remark-unwrap-images";
 import Callout from "./Callout";
 import CustomCode from "./CustomCode";
+import CustomImage from "./CustomImage";
 import CustomLink from "./CustomLink";
 
 /** `## \`code\` 제목`처럼 인라인 요소가 섞인 헤딩에서도 순수 텍스트만 뽑아낸다. */
@@ -60,6 +60,7 @@ const components: MDXComponents = {
   h5: createHeading(5),
   h6: createHeading(6),
   a: CustomLink,
+  img: CustomImage,
   pre: CustomCode,
   hr: ({ ...props }: React.HTMLAttributes<HTMLHRElement>) => (
     <hr aria-orientation="horizontal" {...props} className="my-[3rem]" />
@@ -72,27 +73,18 @@ const prettyCodeOptions: Options = {
   theme: "github-dark-default",
 };
 
-const CustomMdx = ({ source }: { source?: string }) => {
+const CustomMdx = async ({ source }: { source?: string }) => {
   if (!source) {
     return null;
   }
 
-  return (
-    <MDXRemote
-      components={{ ...components }}
-      source={source}
-      options={{
-        mdxOptions: {
-          remarkPlugins: [remarkUnwrapImages, remarkGfm, remarkBreaks],
-          rehypePlugins: [
-            rehypeSlug,
-            rehypeAutolinkHeadings,
-            [rehypePrettyCode, prettyCodeOptions],
-          ],
-        },
-      }}
-    />
-  );
+  const { default: Content } = await evaluate(source, {
+    ...runtime,
+    remarkPlugins: [remarkUnwrapImages, remarkGfm, remarkBreaks],
+    rehypePlugins: [[rehypePrettyCode, prettyCodeOptions]],
+  });
+
+  return <Content components={components} />;
 };
 
 export default CustomMdx;
