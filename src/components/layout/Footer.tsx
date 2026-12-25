@@ -10,6 +10,7 @@ const footerLinks = [
   { label: "LinkedIn", href: linkedinLink },
   { label: "Email", href: `mailto:${email}` },
   { label: "RSS", href: rssPath },
+  { label: "Blog History", href: "/blog-history" },
 ];
 
 const Footer = () => {

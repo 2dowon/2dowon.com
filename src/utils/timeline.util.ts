@@ -4,10 +4,11 @@ import {
   educations,
   projects,
 } from "@/app/about/resume.const";
+import { blogVersions } from "@/app/blog-history/blogHistory.const";
 import { getPosts, getReadingMinutes } from "./mdx.utils";
 
 export interface ITimelineItem {
-  type: "글" | "경력" | "프로젝트" | "활동" | "학업" | "발표";
+  type: "글" | "경력" | "프로젝트" | "활동" | "학업" | "발표" | "블로그";
   /** YYYY-MM 또는 YYYY-MM-DD */
   date: string;
   title: string;
@@ -70,6 +71,15 @@ export function getTimeline(): ITimelineYear[] {
       date: getStartMonth(period),
       title: startTitle,
     })),
+    // 지금 블로그(end 없음)는 프로젝트에 이미 있다
+    ...blogVersions
+      .filter(({ end }) => end)
+      .map(({ platform, start }) => ({
+        type: "블로그" as const,
+        date: getStartMonth(start),
+        title: `${platform} 블로그 시작`,
+        href: "/blog-history",
+      })),
     ...talks,
   ].sort((a, b) => b.date.localeCompare(a.date));
 

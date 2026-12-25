@@ -1,0 +1,106 @@
+"use client";
+
+import { cn } from "@/lib/utils";
+import Image from "next/image";
+import { useRef, useState, type KeyboardEvent } from "react";
+import { blogVersions } from "./blogHistory.const";
+
+const BlogHistoryTabs = () => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  const handleKeyDown = (event: KeyboardEvent) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+    if (!step) {
+      return;
+    }
+
+    event.preventDefault();
+    const nextIndex =
+      (activeIndex + step + blogVersions.length) % blogVersions.length;
+    setActiveIndex(nextIndex);
+    tabRefs.current[nextIndex]?.focus();
+  };
+
+  return (
+    <>
+      <div
+        role="tablist"
+        aria-label="시기"
+        className="mb-[1.5rem] flex flex-wrap gap-[0.5rem]"
+        onKeyDown={handleKeyDown}
+      >
+        {blogVersions.map(({ id, start, platform }, index) => {
+          const isActive = index === activeIndex;
+
+          return (
+            <button
+              key={id}
+              ref={(element) => {
+                tabRefs.current[index] = element;
+              }}
+              type="button"
+              role="tab"
+              id={`tab-${id}`}
+              aria-controls={`panel-${id}`}
+              aria-selected={isActive}
+              tabIndex={isActive ? 0 : -1}
+              onClick={() => setActiveIndex(index)}
+              className={cn(
+                "rounded-full border px-[1rem] py-[0.5rem] text-sm font-medium transition-colors",
+                isActive
+                  ? "border-slate-800 bg-slate-800 text-white"
+                  : "border-gray-1 hover:border-slate-800",
+              )}
+            >
+              <span className="mr-[0.4rem] tabular-nums opacity-60">
+                {start}
+              </span>
+              {platform}
+            </button>
+          );
+        })}
+      </div>
+
+      {blogVersions.map((version, index) => (
+        <div
+          key={version.id}
+          role="tabpanel"
+          id={`panel-${version.id}`}
+          aria-labelledby={`tab-${version.id}`}
+          hidden={index !== activeIndex}
+          className="overflow-hidden rounded-[0.8rem] border border-gray-1"
+        >
+          <Image
+            src={version.image}
+            alt={version.imageAlt}
+            width={1000}
+            height={570}
+            priority={index === 0}
+            sizes="(max-width: 599px) 100vw, 50rem"
+            className="h-auto w-full border-b border-gray-1"
+          />
+
+          <div className="p-[1.3rem]">
+            <p className="text-sm text-gray-6">
+              {version.id} · {version.start} – {version.end ?? "지금"} ·{" "}
+              {version.stack}
+            </p>
+            <h2 className="mb-[0.4rem] mt-[0.2rem] text-xl font-bold tracking-tight">
+              {version.title}
+            </h2>
+            <p className="text-base leading-relaxed">{version.description}</p>
+            <a
+              href={version.link.href}
+              className="mt-[0.7rem] inline-block text-sm text-primary-blue underline-offset-4 hover:underline"
+            >
+              {version.link.label} →
+            </a>
+          </div>
+        </div>
+      ))}
+    </>
+  );
+};
+
+export default BlogHistoryTabs;
