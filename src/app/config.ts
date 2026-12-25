@@ -1,17 +1,6 @@
-import { baseUrl } from "@/utils/const/url.const";
-
 export const siteConfig = {
-  url: baseUrl,
-  title: "2down blog",
-  description: "",
-  copyright: "2dowon © All rights reserved.",
-  since: 2024,
-  googleAnalyticsId: "",
-  author: {
-    name: "DOWON LEE",
-    photo: "https://avatars.githubusercontent.com/2dowon",
-    bio: "Frontend Engineer",
-  },
+  title: "2dowon blog",
+  description: "깊이 파기 위해 넓게 삽질하는 공간입니다.",
   menus: [
     {
       label: "Timeline",
@@ -27,21 +16,3 @@ export const siteConfig = {
     },
   ],
 };
-
-// export const seoConfig: DefaultSeoProps = {
-//   title: siteConfig.title,
-//   description: siteConfig.description,
-//   canonical: siteConfig.url,
-//   openGraph: {
-//     type: "website",
-//     locale: "ko-KR",
-//     url: siteConfig.url,
-//     siteName: siteConfig.title,
-//   },
-//   additionalMetaTags: [
-//     {
-//       name: "author",
-//       content: siteConfig.author.name,
-//     },
-//   ],
-// };

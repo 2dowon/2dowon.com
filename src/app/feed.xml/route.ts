@@ -1,3 +1,4 @@
+import { siteConfig } from "@/app/config";
 import { baseUrl, rssPath } from "@/utils/const/url.const";
 import { getPosts } from "@/utils/mdx.utils";
 
@@ -30,10 +31,10 @@ export function GET() {
   return new Response(
     `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
-<title>2dowon blog</title>
+<title>${escapeXml(siteConfig.title)}</title>
 <link>${baseUrl}</link>
 <atom:link href="${baseUrl}${rssPath}" rel="self" type="application/rss+xml"/>
-<description>깊이 파기 위해 넓게 삽질하는 공간입니다.</description>
+<description>${escapeXml(siteConfig.description)}</description>
 <language>ko</language>
 ${items}
 </channel></rss>`,
