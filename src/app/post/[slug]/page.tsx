@@ -3,11 +3,13 @@ import "@/styles/prose.css";
 
 import Giscus from "@/components/Giscus";
 import CustomMDX from "@/components/mdx/CustomMdx";
+import AuthorCard from "@/components/post/AuthorCard";
+import RelatedPosts from "@/components/post/RelatedPosts";
 import TableOfContents from "@/components/post/TableOfContents";
 import TagList from "@/components/post/TagList";
 import { baseUrl } from "@/utils/const/url.const";
 import { formatDate } from "@/utils/date.util";
-import { getPost, getPosts } from "@/utils/mdx.utils";
+import { getPost, getPosts, getReadingMinutes } from "@/utils/mdx.utils";
 import { getTableOfContents } from "@/utils/toc.util";
 import { notFound } from "next/navigation";
 
@@ -80,7 +82,7 @@ export default async function PostPage({ params }: IPostPageProps) {
         <h1 className="title text-2xl font-bold md:text-3xl">{title}</h1>
 
         <p className="pc:text-md mt-[0.5rem] text-sm text-zinc-600 dark:text-gray-200 pc:mt-[1rem]">
-          {formatDate(date)}
+          {formatDate(date)} · {getReadingMinutes(content!)}분
         </p>
 
         <TagList tags={tags} className="mt-[0.7rem]" />
@@ -91,6 +93,9 @@ export default async function PostPage({ params }: IPostPageProps) {
       <article className="prose">
         <CustomMDX source={content!} />
       </article>
+
+      <AuthorCard className="mt-[5rem]" />
+      <RelatedPosts slug={slug} className="mt-[3rem]" />
 
       <Giscus />
     </section>

@@ -44,7 +44,7 @@ const Giscus = () => {
     );
   }, [theme]);
 
-  return <section ref={ref} className="mt-[10rem]" />;
+  return <section ref={ref} className="mt-[4rem]" />;
 };
 
 export default Giscus;

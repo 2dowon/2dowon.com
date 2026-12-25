@@ -122,3 +122,22 @@ export function getTags(): ITag[] {
 export function getPostsByTag(tag: string): IPost[] {
   return getPosts().filter(({ metadata }) => metadata.tags?.includes(tag));
 }
+
+/** 공백·코드 블록을 뺀 글자 수로 읽는 시간을 어림한다 (분당 500자 기준) */
+export function getReadingMinutes(content: string): number {
+  const text = content.replace(/```[\s\S]*?```/g, "").replace(/\s+/g, "");
+  return Math.max(1, Math.round(text.length / 500));
+}
+
+/** 겹치는 태그가 많은 순, 같으면 최신 순으로 관련 글을 고른다 */
+export function getRelatedPosts(slug: string, limit = 3): IPost[] {
+  const posts = getPosts();
+  const tags = posts.find((post) => post.slug === slug)?.metadata.tags ?? [];
+  const overlap = (post: IPost) =>
+    post.metadata.tags?.filter((tag) => tags.includes(tag)).length ?? 0;
+
+  return posts
+    .filter((post) => post.slug !== slug)
+    .sort((a, b) => overlap(b) - overlap(a))
+    .slice(0, limit);
+}
