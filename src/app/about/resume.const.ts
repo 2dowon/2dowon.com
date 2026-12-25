@@ -1,3 +1,5 @@
+import { baseUrl } from "@/utils/const/url.const";
+
 export interface ICareer {
   company: string;
   companyLink: string;
@@ -41,7 +43,7 @@ export const careers: ICareer[] = [
 export const projects: IProject[] = [
   {
     title: "2dowon.com",
-    titleLink: "https://2dowon.com",
+    titleLink: baseUrl,
     period: "2024.09 ~ 현재",
     description: "직접 만들어 운영 중인 기술 블로그",
   },

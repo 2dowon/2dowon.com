@@ -1,5 +1,7 @@
+import { baseUrl } from "@/utils/const/url.const";
+
 export const siteConfig = {
-  url: "https://2dowon.com",
+  url: baseUrl,
   title: "2down blog",
   description: "",
   copyright: "2dowon © All rights reserved.",

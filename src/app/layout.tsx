@@ -13,6 +13,10 @@ export const metadata: Metadata = {
     template: "%s | 2dowon",
   },
   description: "깊이 파기 위해 넓게 삽질하는 공간입니다.",
+  alternates: {
+    // 현재 경로 기준 상대 주소라 페이지마다 자기 자신을 가리킨다
+    canonical: "./",
+  },
   openGraph: {
     title: "2dowon blog",
     description: "깊이 파기 위해 넓게 삽질하는 공간입니다.",
