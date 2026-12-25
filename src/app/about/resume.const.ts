@@ -14,6 +14,8 @@ export interface IProject {
   titleLink?: string;
   period: string;
   description: string;
+  /** 다른 활동에 포함된 프로젝트라 타임라인에는 따로 싣지 않는다 */
+  hideInTimeline?: boolean;
 }
 
 export interface IHistoryItem {
@@ -21,6 +23,8 @@ export interface IHistoryItem {
   content: string;
   /** 타임라인에서 시작 시점에 붙일 제목 */
   startTitle: string;
+  /** 타임라인에서 끝난 시점에 붙일 제목. 없으면 싣지 않는다 */
+  endTitle?: string;
 }
 
 export const careers: ICareer[] = [
@@ -54,6 +58,7 @@ export const projects: IProject[] = [
     titleLink: "https://youtu.be/CPJONwdI1OA",
     period: "2021.06 ~ 2021.11",
     description: "아이돌 굿즈 중고 거래 플랫폼 (소프트웨어 마에스트로 12기)",
+    hideInTimeline: true,
   },
 ];
 
@@ -86,5 +91,6 @@ export const educations: IHistoryItem[] = [
     period: "2015.03 ~ 2020.02",
     content: "숭실대학교 정보사회학과 / 언론홍보학과",
     startTitle: "숭실대학교 입학",
+    endTitle: "숭실대학교 졸업",
   },
 ];
