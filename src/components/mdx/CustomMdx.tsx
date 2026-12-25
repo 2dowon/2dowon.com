@@ -1,10 +1,9 @@
 import { slugify } from "@/utils/toc.util";
+import { evaluate } from "@mdx-js/mdx";
 import { MDXComponents } from "mdx/types";
-import { MDXRemote } from "next-mdx-remote/rsc";
 import { createElement, isValidElement, type ReactNode } from "react";
-import rehypeAutolinkHeadings from "rehype-autolink-headings";
+import * as runtime from "react/jsx-runtime";
 import rehypePrettyCode, { type Options } from "rehype-pretty-code";
-import rehypeSlug from "rehype-slug";
 import remarkBreaks from "remark-breaks";
 import remarkGfm from "remark-gfm";
 import remarkUnwrapImages from "remark-unwrap-images";
@@ -72,27 +71,18 @@ const prettyCodeOptions: Options = {
   theme: "github-dark-default",
 };
 
-const CustomMdx = ({ source }: { source?: string }) => {
+const CustomMdx = async ({ source }: { source?: string }) => {
   if (!source) {
     return null;
   }
 
-  return (
-    <MDXRemote
-      components={{ ...components }}
-      source={source}
-      options={{
-        mdxOptions: {
-          remarkPlugins: [remarkUnwrapImages, remarkGfm, remarkBreaks],
-          rehypePlugins: [
-            rehypeSlug,
-            rehypeAutolinkHeadings,
-            [rehypePrettyCode, prettyCodeOptions],
-          ],
-        },
-      }}
-    />
-  );
+  const { default: Content } = await evaluate(source, {
+    ...runtime,
+    remarkPlugins: [remarkUnwrapImages, remarkGfm, remarkBreaks],
+    rehypePlugins: [[rehypePrettyCode, prettyCodeOptions]],
+  });
+
+  return <Content components={components} />;
 };
 
 export default CustomMdx;
