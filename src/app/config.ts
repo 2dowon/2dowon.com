@@ -14,10 +14,6 @@ export const siteConfig = {
   },
   menus: [
     {
-      label: "Home",
-      path: "/",
-    },
-    {
       label: "Archives",
       path: "/archives",
     },

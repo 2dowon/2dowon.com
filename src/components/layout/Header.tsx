@@ -1,10 +1,11 @@
 import Link from "next/link";
 import Image from "../common/Image";
+import HeaderNav from "./HeaderNav";
 import LogoImage from "/public/static/images/logo.png";
 
 const Header = () => {
   return (
-    <header className="sticky top-0 z-50 flex h-[var(--header-height)] w-full items-center bg-background/80 px-[1rem] backdrop-blur pc:px-[2rem]">
+    <header className="sticky top-0 z-50 flex h-[var(--header-height)] w-full items-center justify-between bg-background/80 px-[1rem] backdrop-blur pc:px-[2rem]">
       <Link href="/" className="group flex items-center gap-x-[0.5rem]">
         <Image
           src={LogoImage}
@@ -15,6 +16,8 @@ const Header = () => {
         />
         {/* <h1 className="text-xl font-semibold pc:text-2xl">2dowon</h1> */}
       </Link>
+
+      <HeaderNav />
     </header>
   );
 };

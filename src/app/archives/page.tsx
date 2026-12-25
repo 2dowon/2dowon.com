@@ -1,5 +1,4 @@
 import Title from "@/components/common/Title";
-import SubHeader from "@/components/layout/SubHeader";
 import PostsByYear from "@/components/post/PostsByYear";
 import TagList from "@/components/post/TagList";
 import { getPosts, getTags } from "@/utils/mdx.utils";
@@ -14,9 +13,7 @@ export default function Page() {
   const tags = getTags();
 
   return (
-    <section className="mx-[1rem] mb-[10rem] pc:mx-auto pc:w-[50rem]">
-      <SubHeader />
-
+    <section className="mx-[1rem] mb-[10rem] mt-[2rem] pc:mx-auto pc:mt-[3rem] pc:w-[50rem]">
       <Title>Archives</Title>
 
       <TagList

@@ -1,14 +1,11 @@
 import Divider from "@/components/common/Divider";
 import Profile from "@/components/common/Profile";
-import SubHeader from "@/components/layout/SubHeader";
 import PostsSection from "@/components/post/PostsSection";
 
 export default function Page() {
   return (
     <section className="mb-[10rem]">
-      <SubHeader />
-
-      <Profile className="mt-[1rem]" />
+      <Profile className="mt-[2rem]" />
 
       <Divider className="my-[3rem]" />
 

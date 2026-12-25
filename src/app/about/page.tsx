@@ -2,7 +2,6 @@ import Divider from "@/components/common/Divider";
 import LinkExternal from "@/components/common/LinkExternal";
 import SubTitle from "@/components/common/SubTitle";
 import Title from "@/components/common/Title";
-import SubHeader from "@/components/layout/SubHeader";
 import Image from "next/image";
 import {
   activities,
@@ -33,9 +32,7 @@ const HistoryList = ({ items }: { items: IHistoryItem[] }) => {
 
 const Page = () => {
   return (
-    <section className="mx-[1rem] mb-[10rem] pc:mx-auto pc:w-[50rem]">
-      <SubHeader />
-
+    <section className="mx-[1rem] mb-[10rem] mt-[2rem] pc:mx-auto pc:mt-[3rem] pc:w-[50rem]">
       <Title>이도원</Title>
 
       <p className="text-base font-semibold leading-relaxed">
