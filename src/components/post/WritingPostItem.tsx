@@ -24,7 +24,8 @@ const WritingPostItem = ({
           fill
           sizes="(max-width: 599px) 100vw, 40vw"
           className="object-cover"
-          priority={priority}
+          preload={priority}
+          fetchPriority={priority ? "high" : undefined}
         />
         <div className="absolute z-10 h-full w-full pc:group-hover:bg-black pc:group-hover:opacity-50" />
         <p className="invisible absolute bottom-[0.5rem] z-20 px-[1rem] text-base font-medium text-white pc:group-hover:visible">

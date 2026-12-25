@@ -6,15 +6,16 @@ import { getPosts, getPostsByTag, getTags } from "@/utils/mdx.utils";
 import { notFound } from "next/navigation";
 
 interface ITagPageProps {
-  params: { tag: string };
+  params: Promise<{ tag: string }>;
 }
 
 export function generateStaticParams() {
   return getTags().map(({ name }) => ({ tag: name }));
 }
 
-export function generateMetadata({ params }: ITagPageProps) {
-  const label = getTagLabel(decodeURIComponent(params.tag));
+export async function generateMetadata({ params }: ITagPageProps) {
+  const { tag } = await params;
+  const label = getTagLabel(decodeURIComponent(tag));
 
   return {
     title: `#${label}`,
@@ -22,8 +23,9 @@ export function generateMetadata({ params }: ITagPageProps) {
   };
 }
 
-export default function Page({ params }: ITagPageProps) {
-  const tag = decodeURIComponent(params.tag);
+export default async function Page({ params }: ITagPageProps) {
+  const { tag: encodedTag } = await params;
+  const tag = decodeURIComponent(encodedTag);
   const posts = getPostsByTag(tag);
 
   if (posts.length === 0) {
