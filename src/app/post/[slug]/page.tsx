@@ -14,11 +14,11 @@ import { getTableOfContents } from "@/utils/toc.util";
 import { notFound } from "next/navigation";
 
 interface IPostPageProps {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
-export function generateMetadata({ params }: IPostPageProps) {
-  const { slug } = params;
+export async function generateMetadata({ params }: IPostPageProps) {
+  const { slug } = await params;
 
   const post = getPosts().find((post) => post.slug === slug);
   if (!post) {
@@ -65,7 +65,7 @@ export async function generateStaticParams() {
 }
 
 export default async function PostPage({ params }: IPostPageProps) {
-  const { slug } = params;
+  const { slug } = await params;
   const post = getPost(slug);
   const { metadata, content } = post ?? {};
   const { title = "", date = "", tags = [] } = metadata ?? {};

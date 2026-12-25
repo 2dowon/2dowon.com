@@ -76,7 +76,8 @@ const BlogHistoryTabs = () => {
             alt={version.imageAlt}
             width={1000}
             height={570}
-            priority={index === 0}
+            preload={index === 0}
+            fetchPriority={index === 0 ? "high" : undefined}
             sizes="(max-width: 599px) 100vw, 50rem"
             className="h-auto w-full border-b border-gray-1"
           />
