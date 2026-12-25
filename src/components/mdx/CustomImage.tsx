@@ -19,6 +19,7 @@ const CustomImage = async ({
 
   // 외부 이미지는 크기를 알 수 없어 그대로 보여 준다
   if (!src.startsWith("/")) {
+    // eslint-disable-next-line @next/next/no-img-element
     return <img src={src} alt={alt} title={title} loading="lazy" />;
   }
 

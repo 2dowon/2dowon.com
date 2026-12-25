@@ -29,8 +29,8 @@ function getTextFromChildren(children: ReactNode): string {
   return "";
 }
 
-function createHeading(level: any) {
-  const Heading = ({ children }: any) => {
+function createHeading(level: 1 | 2 | 3 | 4 | 5 | 6) {
+  const Heading = ({ children }: { children?: ReactNode }) => {
     const slug = slugify(getTextFromChildren(children));
 
     return createElement(

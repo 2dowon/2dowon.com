@@ -15,6 +15,8 @@ const BlogHistoryTabs = () => {
     const tab = new URLSearchParams(window.location.search).get("tab");
     const index = blogVersions.findIndex(({ id }) => id === tab);
     if (index !== -1) {
+      // 정적 페이지라 서버에서는 주소의 쿼리를 알 수 없다
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setActiveIndex(index);
     }
   }, []);

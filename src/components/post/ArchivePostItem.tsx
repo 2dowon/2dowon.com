@@ -8,8 +8,8 @@ const ArchivePostItem = ({ post }: { post: IPost }) => {
 
   return (
     <Link href={`/post/${slug}`}>
-      <div className="flex items-center justify-between group text-black-4 dark:text-gray-5">
-        <p className="text-base break-all underline-offset-4 group-hover:underline">
+      <div className="group flex items-center justify-between text-black-4 dark:text-gray-5">
+        <p className="break-all text-base underline-offset-4 group-hover:underline">
           {title}
         </p>
         <p className="ml-[0.5rem] text-end text-xs md:text-sm">

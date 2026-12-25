@@ -1,8 +1,10 @@
 import Link from "next/link";
 
-const CustomLink = (props: any) => {
-  const { href = "", children, ...rest } = props ?? {};
-
+const CustomLink = ({
+  href = "",
+  children,
+  ...rest
+}: React.ComponentProps<"a">) => {
   if (href.startsWith("/")) {
     return (
       <Link href={href} {...rest}>
