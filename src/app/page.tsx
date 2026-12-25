@@ -10,7 +10,7 @@ export default function Page() {
       <Divider className="my-[3rem]" />
 
       <div className="pc:mx-auto pc:w-[50rem]">
-        <PostsSection className="mx-[1rem] flex flex-col gap-y-[4rem] pc:grid pc:grid-cols-2 pc:gap-x-[1rem] pc:gap-y-[2rem]" />
+        <PostsSection className="mx-[1rem] flex flex-col gap-y-[4rem] pc:mx-0 pc:grid pc:grid-cols-2 pc:gap-x-[1rem] pc:gap-y-[2rem]" />
       </div>
     </section>
   );
