@@ -1,7 +1,7 @@
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import "@/styles/global.css";
-import { baseUrl } from "@/utils/const/url.const";
+import { baseUrl, rssPath } from "@/utils/const/url.const";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
@@ -16,6 +16,7 @@ export const metadata: Metadata = {
   alternates: {
     // 현재 경로 기준 상대 주소라 페이지마다 자기 자신을 가리킨다
     canonical: "./",
+    types: { "application/rss+xml": rssPath },
   },
   openGraph: {
     title: "2dowon blog",
