@@ -8,7 +8,8 @@ export interface IBlogVersion {
   stack: string;
   title: string;
   description: string;
-  image: string;
+  /** 캡처 이미지. 운영 중인 블로그는 비워 두고 link의 실제 화면을 보여 준다 */
+  image?: string;
   imageAlt: string;
   link: { label: string; href: string };
 }
@@ -64,8 +65,7 @@ export const blogVersions: IBlogVersion[] = [
     title: "테마 없이 직접 만든 지금의 블로그",
     description:
       "2024년 9월 18일에 첫 커밋을 했습니다. 썸네일 카드와 사진이 있는 홈으로 바뀌었고, 2026년에는 목차와 태그, 타임라인이 더해졌습니다.",
-    image: "/static/images/blog-history/nextjs.jpg",
-    imageAlt: "2026년의 2dowon.com 첫 화면",
+    imageAlt: "지금의 2dowon.com 첫 화면",
     link: { label: "홈으로 가기", href: "/" },
   },
 ];

@@ -1,9 +1,8 @@
+import VisitAnalytics from "@/components/common/VisitAnalytics";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import "@/styles/global.css";
 import { baseUrl, rssPath } from "@/utils/const/url.const";
-import { Analytics } from "@vercel/analytics/react";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -63,8 +62,7 @@ export default function RootLayout({
         <Header />
         {children}
         <Footer />
-        <Analytics />
-        <SpeedInsights />
+        <VisitAnalytics />
       </body>
     </html>
   );
