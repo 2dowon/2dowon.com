@@ -11,7 +11,8 @@ export interface IBlogVersion {
   /** 캡처 이미지. 운영 중인 블로그는 비워 두고 link의 실제 화면을 보여 준다 */
   image?: string;
   imageAlt: string;
-  link: { label: string; href: string };
+  /** 더 이상 열리지 않는 블로그면 비워 둔다 */
+  link?: { label: string; href: string };
 }
 
 export const blogVersions: IBlogVersion[] = [
@@ -39,10 +40,6 @@ export const blogVersions: IBlogVersion[] = [
       "Jekyll로 만들다 실패하고 gatsby-starter-bee 테마로 성공했습니다. 티스토리와 함께 썼지만 Netlify 배포가 갑자기 막혔고, 검색이 없고 디자인이 흔해졌다는 아쉬움도 있어 떠났습니다.",
     image: "/static/images/blog-history/gatsby.jpg",
     imageAlt: "2022년 1월 회고 글에 남아 있는 Gatsby 블로그 캡처",
-    link: {
-      label: "캡처가 실린 글 보기",
-      href: "https://dwon-lee.tistory.com/34",
-    },
   },
   {
     id: "v3",
