@@ -12,7 +12,7 @@ export default async function sitemap() {
     lastModified: new Date().toISOString().split("T")[0],
   }));
 
-  let routes = ["", "/archives", "/about"].map((route) => ({
+  let routes = ["", "/timeline", "/archives", "/about"].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date().toISOString().split("T")[0],
   }));

@@ -19,6 +19,8 @@ export interface IProject {
 export interface IHistoryItem {
   period: string;
   content: string;
+  /** 타임라인에서 시작 시점에 붙일 제목 */
+  startTitle: string;
 }
 
 export const careers: ICareer[] = [
@@ -65,17 +67,24 @@ export const activities: IHistoryItem[] = [
   {
     period: "2022.06 ~ 2024.06",
     content: "소프트웨어 마에스트로 엑스퍼트 1~3기",
+    startTitle: "소프트웨어 마에스트로 엑스퍼트 활동 시작",
   },
-  { period: "2021.04 ~ 2021.11", content: "소프트웨어 마에스트로 12기 수료" },
+  {
+    period: "2021.04 ~ 2021.11",
+    content: "소프트웨어 마에스트로 12기 수료",
+    startTitle: "소프트웨어 마에스트로 12기 연수 시작",
+  },
 ];
 
 export const educations: IHistoryItem[] = [
   {
     period: "2024.03 ~ 현재",
     content: "한국방송통신대학교 컴퓨터과학과",
+    startTitle: "한국방송통신대학교 컴퓨터과학과 편입",
   },
   {
     period: "2015.03 ~ 2020.02",
     content: "숭실대학교 정보사회학과 / 언론홍보학과",
+    startTitle: "숭실대학교 입학",
   },
 ];
