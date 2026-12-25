@@ -1,3 +1,4 @@
+import { Layers } from "lucide-react";
 import EmailIcon from "../icons/EmailIcon";
 import GithubIcon from "../icons/GithubIcon";
 import LinkedinIcon from "../icons/LinkedinIcon";
@@ -7,6 +8,7 @@ const icons: { [key in TContactsType]: any } = {
   github: GithubIcon,
   linkedin: LinkedinIcon,
   email: EmailIcon,
+  blogHistory: Layers,
 };
 
 const ContactIcon = ({
