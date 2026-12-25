@@ -84,11 +84,9 @@ const TableOfContents = ({ items }: { items: ITocItem[] }) => {
   }
 
   return (
-    <nav className="absolute left-full top-0 hidden h-full xl:block">
-      <div className="animate-in fade-in slide-in-from-left-2 sticky top-[calc(var(--header-height)+2rem)] w-[14rem] pl-[3rem] duration-500">
-        <h2 className="text-[0.625rem] font-medium tracking-widest text-gray-4 dark:text-black-8">
-          ON THIS PAGE
-        </h2>
+    <>
+      <details className="mb-[2rem] rounded-[0.5rem] border border-gray-1 px-[1rem] py-[0.7rem] xl:hidden">
+        <summary className="cursor-pointer text-sm font-medium">목차</summary>
 
         <ul className="mt-[0.5rem] list-none">
           {items.map((item) => (
@@ -99,8 +97,26 @@ const TableOfContents = ({ items }: { items: ITocItem[] }) => {
             />
           ))}
         </ul>
-      </div>
-    </nav>
+      </details>
+
+      <nav className="absolute left-full top-0 hidden h-full xl:block">
+        <div className="sticky top-[calc(var(--header-height)+2rem)] w-[14rem] pl-[3rem] duration-500 animate-in fade-in slide-in-from-left-2">
+          <h2 className="text-[0.625rem] font-medium tracking-widest text-gray-4 dark:text-black-8">
+            ON THIS PAGE
+          </h2>
+
+          <ul className="mt-[0.5rem] list-none">
+            {items.map((item) => (
+              <TableOfContentsItem
+                key={item.url}
+                item={item}
+                activeId={activeId}
+              />
+            ))}
+          </ul>
+        </div>
+      </nav>
+    </>
   );
 };
 
