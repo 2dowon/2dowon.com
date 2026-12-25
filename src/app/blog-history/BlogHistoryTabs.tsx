@@ -2,13 +2,27 @@
 
 import { cn } from "@/lib/utils";
 import Image from "next/image";
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { blogVersions } from "./blogHistory.const";
 import BlogLivePreview from "./BlogLivePreview";
 
 const BlogHistoryTabs = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  // "/blog-history?tab=v2"처럼 들어오면 그 탭을 연다. 화면이 그려지기 전에 바꿔 첫 탭이 비치지 않게 한다
+  useLayoutEffect(() => {
+    const tab = new URLSearchParams(window.location.search).get("tab");
+    const index = blogVersions.findIndex(({ id }) => id === tab);
+    if (index !== -1) {
+      setActiveIndex(index);
+    }
+  }, []);
+
+  const selectTab = (index: number) => {
+    setActiveIndex(index);
+    window.history.replaceState(null, "", `?tab=${blogVersions[index].id}`);
+  };
 
   const handleKeyDown = (event: KeyboardEvent) => {
     const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
@@ -19,7 +33,7 @@ const BlogHistoryTabs = () => {
     event.preventDefault();
     const nextIndex =
       (activeIndex + step + blogVersions.length) % blogVersions.length;
-    setActiveIndex(nextIndex);
+    selectTab(nextIndex);
     tabRefs.current[nextIndex]?.focus();
   };
 
@@ -46,7 +60,7 @@ const BlogHistoryTabs = () => {
               aria-controls={`panel-${id}`}
               aria-selected={isActive}
               tabIndex={isActive ? 0 : -1}
-              onClick={() => setActiveIndex(index)}
+              onClick={() => selectTab(index)}
               className={cn(
                 "rounded-full border px-[1rem] py-[0.5rem] text-sm font-medium transition-colors",
                 isActive
@@ -84,7 +98,12 @@ const BlogHistoryTabs = () => {
               className="h-auto w-full border-b border-gray-1"
             />
           ) : (
-            <BlogLivePreview src={version.link.href} label={version.imageAlt} />
+            version.link && (
+              <BlogLivePreview
+                src={version.link.href}
+                label={version.imageAlt}
+              />
+            )
           )}
 
           <div className="p-[1.3rem]">
@@ -96,12 +115,14 @@ const BlogHistoryTabs = () => {
               {version.title}
             </h2>
             <p className="text-base leading-relaxed">{version.description}</p>
-            <a
-              href={version.link.href}
-              className="mt-[0.7rem] inline-block text-sm text-primary-blue underline-offset-4 hover:underline"
-            >
-              {version.link.label} →
-            </a>
+            {version.link && (
+              <a
+                href={version.link.href}
+                className="mt-[0.7rem] inline-block text-sm text-primary-blue underline-offset-4 hover:underline"
+              >
+                {version.link.label} →
+              </a>
+            )}
           </div>
         </div>
       ))}
