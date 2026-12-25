@@ -4,7 +4,10 @@ import GithubIcon from "../icons/GithubIcon";
 import LinkedinIcon from "../icons/LinkedinIcon";
 import { TContactsType } from "./Profile";
 
-const icons: { [key in TContactsType]: any } = {
+const icons: Record<
+  TContactsType,
+  React.ComponentType<{ className?: string }>
+> = {
   github: GithubIcon,
   linkedin: LinkedinIcon,
   email: EmailIcon,

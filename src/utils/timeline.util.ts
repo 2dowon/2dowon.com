@@ -10,14 +10,7 @@ import { getPosts, getReadingMinutes } from "./mdx.utils";
 
 export interface ITimelineItem {
   type:
-    | "글"
-    | "TIL"
-    | "경력"
-    | "프로젝트"
-    | "활동"
-    | "학업"
-    | "발표"
-    | "블로그";
+    "글" | "TIL" | "경력" | "프로젝트" | "활동" | "학업" | "발표" | "블로그";
   /** YYYY-MM 또는 YYYY-MM-DD */
   date: string;
   title: string;

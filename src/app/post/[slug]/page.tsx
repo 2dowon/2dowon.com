@@ -81,7 +81,7 @@ export default async function PostPage({ params }: IPostPageProps) {
       <div className="pb-[1rem] md:pb-[1.5rem]">
         <h1 className="title text-2xl font-bold md:text-3xl">{title}</h1>
 
-        <p className="pc:text-md mt-[0.5rem] text-sm text-zinc-600 dark:text-gray-200 pc:mt-[1rem]">
+        <p className="mt-[0.5rem] text-sm text-zinc-600 dark:text-gray-200 pc:mt-[1rem]">
           {formatDate(date)} · {getReadingMinutes(content!)}분
         </p>
 
