@@ -3,7 +3,6 @@ import LinkExternal from "@/components/common/LinkExternal";
 import SubTitle from "@/components/common/SubTitle";
 import Title from "@/components/common/Title";
 import Image from "next/image";
-import Link from "next/link";
 import {
   activities,
   careers,
@@ -110,15 +109,6 @@ const Page = () => {
 
       <SubTitle>Education</SubTitle>
       <HistoryList items={educations} />
-
-      <Divider className="my-[3rem]" />
-
-      <Link
-        href="/blog-history"
-        className="text-base underline-offset-4 hover:underline"
-      >
-        2020년부터 이어 온 블로그 이야기, Blog History →
-      </Link>
     </section>
   );
 };

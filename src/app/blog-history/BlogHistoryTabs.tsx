@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import Image from "next/image";
 import { useRef, useState, type KeyboardEvent } from "react";
 import { blogVersions } from "./blogHistory.const";
+import BlogLivePreview from "./BlogLivePreview";
 
 const BlogHistoryTabs = () => {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -71,16 +72,20 @@ const BlogHistoryTabs = () => {
           hidden={index !== activeIndex}
           className="overflow-hidden rounded-[0.8rem] border border-gray-1"
         >
-          <Image
-            src={version.image}
-            alt={version.imageAlt}
-            width={1000}
-            height={570}
-            preload={index === 0}
-            fetchPriority={index === 0 ? "high" : undefined}
-            sizes="(max-width: 599px) 100vw, 50rem"
-            className="h-auto w-full border-b border-gray-1"
-          />
+          {version.image ? (
+            <Image
+              src={version.image}
+              alt={version.imageAlt}
+              width={1000}
+              height={570}
+              preload={index === 0}
+              fetchPriority={index === 0 ? "high" : undefined}
+              sizes="(max-width: 599px) 100vw, 50rem"
+              className="h-auto w-full border-b border-gray-1"
+            />
+          ) : (
+            <BlogLivePreview src={version.link.href} label={version.imageAlt} />
+          )}
 
           <div className="p-[1.3rem]">
             <p className="text-sm text-gray-6">

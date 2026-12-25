@@ -14,7 +14,7 @@ import Link from "next/link";
 import Image from "../common/Image";
 import ContactIcon from "./ContactIcon";
 
-export type TContactsType = "github" | "linkedin" | "email";
+export type TContactsType = "github" | "linkedin" | "email" | "blogHistory";
 
 interface IContact {
   key: TContactsType;
@@ -42,6 +42,12 @@ const contactsMap: IContact[] = [
     tooltipText: email,
     iconClassName: "h-[1.5rem] w-[1.5rem]",
   },
+  {
+    key: "blogHistory",
+    link: "/blog-history",
+    tooltipText: "Blog History",
+    iconClassName: "h-[1.5rem] w-[1.5rem]",
+  },
 ];
 
 const Profile = ({ className = "" }: { className?: string }) => {
@@ -60,11 +66,18 @@ const Profile = ({ className = "" }: { className?: string }) => {
 
         <div className="mt-[1rem] flex space-x-[1rem]">
           {contactsMap.map(({ key, link, tooltipText, iconClassName }) => {
+            const isInternal = link.startsWith("/");
+
             return (
-              <TooltipProvider key={key}>
+              <TooltipProvider key={key} delayDuration={0}>
                 <Tooltip>
                   <TooltipTrigger>
-                    <Link href={link} target="_blank" rel="noopener noreferrer">
+                    <Link
+                      href={link}
+                      aria-label={tooltipText}
+                      target={isInternal ? undefined : "_blank"}
+                      rel={isInternal ? undefined : "noopener noreferrer"}
+                    >
                       <ContactIcon
                         iconType={key}
                         iconClassName={iconClassName}
