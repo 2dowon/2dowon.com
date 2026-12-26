@@ -1,25 +1,12 @@
 import { cn } from "@/lib/utils";
-import Link from "next/link";
-import React from "react";
+import AutoLink from "./AutoLink";
 
-const LinkExternal = ({
-  href,
-  children,
-  className,
-}: Pick<React.ComponentProps<"a">, "href" | "children" | "className">) => {
-  if (!href) {
-    return <p>{children}</p>;
-  }
-
+const LinkExternal = ({ className, ...props }: React.ComponentProps<"a">) => {
   return (
-    <Link
-      href={href}
+    <AutoLink
       className={cn("text-primary transition hover:opacity-60", className)}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      {children}
-    </Link>
+      {...props}
+    />
   );
 };
 

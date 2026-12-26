@@ -1,11 +1,12 @@
+import AutoLink from "@/components/common/AutoLink";
 import Title from "@/components/common/Title";
+import PageContainer from "@/components/layout/PageContainer";
 import { cn } from "@/lib/utils";
 import {
   formatTimelineDate,
   getTimeline,
   type ITimelineItem,
 } from "@/utils/timeline.util";
-import Link from "next/link";
 
 export const metadata = {
   title: "Timeline",
@@ -21,16 +22,12 @@ const TimelineTitle = ({ title, href }: ITimelineItem) => {
   }
 
   return (
-    <Link
+    <AutoLink
       href={href}
       className="font-semibold underline-offset-4 hover:underline"
-      {...(href.startsWith("http") && {
-        target: "_blank",
-        rel: "noopener noreferrer",
-      })}
     >
       {title}
-    </Link>
+    </AutoLink>
   );
 };
 
@@ -66,7 +63,7 @@ const TimelineEntry = (item: ITimelineItem) => {
 
 export default function Page() {
   return (
-    <section className="mx-[1rem] mt-[2rem] mb-[10rem] pc:mx-auto pc:mt-[3rem] pc:w-[50rem]">
+    <PageContainer>
       <Title>Timeline</Title>
 
       {getTimeline().map(({ year, items }) => (
@@ -96,6 +93,6 @@ export default function Page() {
           </ol>
         </section>
       ))}
-    </section>
+    </PageContainer>
   );
 }

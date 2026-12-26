@@ -1,52 +1,48 @@
 "use client";
 
+import { cn } from "@/lib/utils";
 import { ITocItem } from "@/utils/interfaces/mdx.interface";
 import { useEffect, useState } from "react";
 
-const TableOfContentsItem = ({
-  item,
-  activeId,
-  depth = 0,
+const TocList = ({
+  items,
+  activeUrl,
+  isNested = false,
 }: {
-  item: ITocItem;
-  activeId: string;
-  depth?: number;
-}) => {
-  const { url, title, items } = item;
-  const isActive = url === activeId;
+  items: ITocItem[];
+  activeUrl: string;
+  isNested?: boolean;
+}) => (
+  <ul className={cn("list-none", isNested ? "pl-[0.75rem]" : "mt-[0.5rem]")}>
+    {items.map(({ url, title, items: subItems }) => (
+      <li key={url}>
+        <div className="py-[0.25rem] leading-tight">
+          <a href={url} className="no-underline">
+            <span
+              className={cn(
+                "transition-colors",
+                isNested ? "text-[0.6875rem]" : "text-xs",
+                url === activeUrl
+                  ? "font-medium text-tx"
+                  : "text-gray-4 hover:text-tx",
+              )}
+            >
+              {title}
+            </span>
+          </a>
+        </div>
 
-  return (
-    <>
-      <li className="py-[0.25rem] leading-tight">
-        <a href={url} className="no-underline">
-          <span
-            className={`transition-colors ${depth === 0 ? "text-xs" : "text-[0.6875rem]"} ${
-              isActive ? "font-medium text-tx" : "text-gray-4 hover:text-tx"
-            }`}
-          >
-            {title}
-          </span>
-        </a>
+        {subItems && (
+          <TocList items={subItems} activeUrl={activeUrl} isNested />
+        )}
       </li>
-
-      {items && (
-        <ul className="list-none pl-[0.75rem]">
-          {items.map((subItem) => (
-            <TableOfContentsItem
-              key={subItem.url}
-              item={subItem}
-              activeId={activeId}
-              depth={depth + 1}
-            />
-          ))}
-        </ul>
-      )}
-    </>
-  );
-};
+    ))}
+  </ul>
+);
 
 const TableOfContents = ({ items }: { items: ITocItem[] }) => {
-  const [activeId, setActiveId] = useState("");
+  /** 지금 읽고 있는 헤딩의 해시 링크 (e.g. `#제목`) */
+  const [activeUrl, setActiveUrl] = useState("");
 
   useEffect(() => {
     if (!items.length) {
@@ -57,7 +53,7 @@ const TableOfContents = ({ items }: { items: ITocItem[] }) => {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            setActiveId(`#${entry.target.id}`);
+            setActiveUrl(`#${entry.target.id}`);
           }
         });
       },
@@ -86,15 +82,7 @@ const TableOfContents = ({ items }: { items: ITocItem[] }) => {
       <details className="mb-[2rem] rounded-[0.5rem] border border-gray-1 px-[1rem] py-[0.7rem] xl:hidden">
         <summary className="cursor-pointer text-sm font-medium">목차</summary>
 
-        <ul className="mt-[0.5rem] list-none">
-          {items.map((item) => (
-            <TableOfContentsItem
-              key={item.url}
-              item={item}
-              activeId={activeId}
-            />
-          ))}
-        </ul>
+        <TocList items={items} activeUrl={activeUrl} />
       </details>
 
       <nav className="absolute top-0 left-full hidden h-full xl:block">
@@ -103,15 +91,7 @@ const TableOfContents = ({ items }: { items: ITocItem[] }) => {
             ON THIS PAGE
           </h2>
 
-          <ul className="mt-[0.5rem] list-none">
-            {items.map((item) => (
-              <TableOfContentsItem
-                key={item.url}
-                item={item}
-                activeId={activeId}
-              />
-            ))}
-          </ul>
+          <TocList items={items} activeUrl={activeUrl} />
         </div>
       </nav>
     </>

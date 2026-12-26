@@ -1,6 +1,6 @@
 export interface IBlogVersion {
   id: string;
-  /** 시작 월 (YYYY.MM) */
+  /** 시작 월 (YYYY-MM) */
   start: string;
   /** 끝난 월. 운영 중이면 비워 둔다 */
   end?: string;
@@ -18,8 +18,8 @@ export interface IBlogVersion {
 export const blogVersions: IBlogVersion[] = [
   {
     id: "v1",
-    start: "2020.09",
-    end: "2022.01",
+    start: "2020-09",
+    end: "2022-01",
     platform: "티스토리",
     stack: "Tistory",
     title: "개발 공부를 시작하며 연 첫 블로그",
@@ -31,8 +31,8 @@ export const blogVersions: IBlogVersion[] = [
   },
   {
     id: "v2",
-    start: "2020.10",
-    end: "2022.01",
+    start: "2020-10",
+    end: "2022-01",
     platform: "Gatsby",
     stack: "Gatsby, Netlify",
     title: "매일 배운 것을 따로 모은 TIL 블로그",
@@ -43,8 +43,8 @@ export const blogVersions: IBlogVersion[] = [
   },
   {
     id: "v3",
-    start: "2022.01",
-    end: "2022.05",
+    start: "2022-01",
+    end: "2022-05",
     platform: "Jekyll",
     stack: "Jekyll, GitHub Pages",
     title: "1년 전에 실패한 Jekyll에 다시 도전",
@@ -56,7 +56,7 @@ export const blogVersions: IBlogVersion[] = [
   },
   {
     id: "v4",
-    start: "2024.09",
+    start: "2024-09",
     platform: "Next.js",
     stack: "Next.js",
     title: "테마 없이 직접 만든 지금의 블로그",

@@ -28,7 +28,6 @@
 }
 
 .prose img {
-  /* Don't apply styles to next/image  */
   @apply m-0 mt-[1rem] mb-[2rem];
 }
 
@@ -66,22 +65,7 @@
   @apply mt-[2rem] border-l-4 border-primary-blue pl-[1rem];
 }
 
-/*  Remove Safari input shadow on mobile  */
-input[type="text"],
-input[type="email"] {
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-}
-
-table {
-  display: block;
-  max-width: fit-content;
-  overflow-x: auto;
-  white-space: nowrap;
-}
-
 .prose table {
+  @apply block max-w-fit overflow-x-auto whitespace-nowrap md:text-sm;
   empty-cells: hide;
-  @apply md:text-sm;
 }

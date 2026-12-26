@@ -1,10 +1,11 @@
 export interface IMetadata {
   title: string;
+  /** YYYY-MM-DD */
   date: string;
   summary: string;
   thumbnail: string;
   /** 주제 태그. 프론트매터에 배열로 작성한다 (e.g. `tags: ["react", "next.js"]`) */
-  tags?: string[];
+  tags: string[];
 }
 
 export interface ITag {

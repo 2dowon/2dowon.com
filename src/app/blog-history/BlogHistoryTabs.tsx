@@ -1,9 +1,10 @@
 "use client";
 
+import { blogVersions } from "@/data/blogHistory.const";
 import { cn } from "@/lib/utils";
+import { formatMonth } from "@/utils/date.util";
 import Image from "next/image";
 import { useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
-import { blogVersions } from "./blogHistory.const";
 import BlogLivePreview from "./BlogLivePreview";
 
 const BlogHistoryTabs = () => {
@@ -71,7 +72,7 @@ const BlogHistoryTabs = () => {
               )}
             >
               <span className="mr-[0.4rem] tabular-nums opacity-60">
-                {start}
+                {formatMonth(start)}
               </span>
               {platform}
             </button>
@@ -110,7 +111,8 @@ const BlogHistoryTabs = () => {
 
           <div className="p-[1.3rem]">
             <p className="text-sm text-gray-6">
-              {version.id} · {version.start} – {version.end ?? "지금"} ·{" "}
+              {version.id} · {formatMonth(version.start)} –{" "}
+              {version.end ? formatMonth(version.end) : "지금"} ·{" "}
               {version.stack}
             </p>
             <h2 className="mt-[0.2rem] mb-[0.4rem] text-xl font-bold tracking-tight">

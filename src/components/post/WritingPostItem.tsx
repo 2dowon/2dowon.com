@@ -1,6 +1,6 @@
+import Image from "@/components/common/Image";
 import { formatDate } from "@/utils/date.util";
 import { IPost } from "@/utils/interfaces/mdx.interface";
-import Image from "next/image";
 import Link from "next/link";
 
 const WritingPostItem = ({

@@ -1,4 +1,5 @@
 import Title from "@/components/common/Title";
+import PageContainer from "@/components/layout/PageContainer";
 import BlogHistoryTabs from "./BlogHistoryTabs";
 
 export const metadata = {
@@ -8,7 +9,7 @@ export const metadata = {
 
 export default function Page() {
   return (
-    <section className="mx-[1rem] mt-[2rem] mb-[10rem] pc:mx-auto pc:mt-[3rem] pc:w-[50rem]">
+    <PageContainer>
       <Title>Blog History</Title>
 
       <p className="mb-[2rem] text-base leading-relaxed">
@@ -16,6 +17,6 @@ export default function Page() {
       </p>
 
       <BlogHistoryTabs />
-    </section>
+    </PageContainer>
   );
 }

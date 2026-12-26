@@ -1,42 +1,58 @@
-# Portfolio Blog Starter
+# 2dowon blog
 
-This is a porfolio site template complete with a blog. Includes:
+[www.2dowon.com](https://www.2dowon.com)의 소스 코드입니다. Next.js App Router와 MDX로 만들었습니다.
 
-- MDX and Markdown support
-- Optimized for SEO (sitemap, robots, JSON-LD schema)
-- RSS Feed
-- Dynamic OG images
-- Syntax highlighting
-- Tailwind v4
-- Vercel Speed Insights / Web Analytics
-- Geist font
+## 실행하기
 
-## Demo
-
-https://portfolio-blog-starter.vercel.app
-
-## How to Use
-
-You can choose from one of the following two methods to use this repository:
-
-### One-Click Deploy
-
-Deploy the example using [Vercel](https://vercel.com?utm_source=github&utm_medium=readme&utm_campaign=vercel-examples):
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/vercel/examples/tree/main/solutions/blog&project-name=blog&repository-name=blog)
-
-### Clone and Deploy
-
-Execute [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app) with [pnpm](https://pnpm.io/installation) to bootstrap the example:
+Node.js 24와 pnpm 10을 씁니다.
 
 ```bash
-pnpm create next-app --example https://github.com/vercel/examples/tree/main/solutions/blog blog
-```
-
-Then, run Next.js in development mode:
-
-```bash
+pnpm install
 pnpm dev
 ```
 
-Deploy it to the cloud with [Vercel](https://vercel.com/templates) ([Documentation](https://nextjs.org/docs/app/building-your-application/deploying)).
+| 명령어           | 하는 일                         |
+| ---------------- | ------------------------------- |
+| `pnpm dev`       | 개발 서버를 켠다                |
+| `pnpm build`     | 배포용으로 빌드한다             |
+| `pnpm lint`      | ESLint로 코드를 검사한다        |
+| `pnpm typecheck` | 타입을 검사한다                 |
+| `pnpm format`    | Prettier로 코드 모양을 정리한다 |
+
+PR을 올리면 GitHub Actions가 린트, 타입, 코드 모양을 검사합니다.
+
+## 글 쓰기
+
+`post` 폴더에 `글-주소.mdx` 파일을 만듭니다. 파일 이름이 그대로 `/post/글-주소`가 됩니다.
+
+```mdx
+---
+title: "글 제목"
+date: "2025-03-17"
+tags: ["react", "next.js"]
+summary: "목록과 공유 미리보기에 보이는 한 줄 요약"
+thumbnail: "/static/images/post/writing/글-주소-cover.png"
+---
+
+본문
+```
+
+- `title`, `date`, `summary`, `thumbnail`이 빠지거나 `date`가 `YYYY-MM-DD`가 아니면 빌드가 멈춥니다.
+- 이미지는 `public/static/images/post/writing`에 두고 `/static/images/...`로 적습니다. 파일이 없으면 빌드가 멈춥니다.
+- 새 태그의 표시 이름은 `src/data/tag.const.ts`에 추가합니다. 없으면 소문자로 보입니다.
+- `<Callout type="note" title="제목">`으로 강조 상자를 넣을 수 있습니다. `type`은 `note`, `tip`, `quote`, `danger` 중 하나입니다.
+
+## 폴더 구조
+
+```
+post/            글 (MDX)
+public/static/   이미지
+src/
+  app/           페이지, RSS, 사이트맵
+  components/    컴포넌트
+  data/          이력, 옛 블로그, TIL, 태그 이름, 사이트 정보
+  styles/        전역·본문·코드 블록 스타일
+  utils/         글 읽기, 목차, 타임라인, 날짜
+```
+
+About과 Timeline의 이력은 `src/data/resume.const.ts` 한 곳에서 고칩니다.

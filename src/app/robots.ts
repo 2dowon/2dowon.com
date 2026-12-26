@@ -1,4 +1,4 @@
-import { baseUrl } from "@/utils/const/url.const";
+import { baseUrl } from "@/data/url.const";
 
 export default function robots() {
   return {

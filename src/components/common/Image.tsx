@@ -1,32 +1,12 @@
-"use client";
+import NextImage, { type ImageProps } from "next/image";
 
-import NextImage, { ImageProps } from "next/image";
-import { memo } from "react";
+// 1x1 크기의 회색(#eeeeee) GIF
+const GRAY_PIXEL =
+  "data:image/gif;base64,R0lGODlhAQABAPAAAO7u7v///yH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==";
 
-const defaultBlurImageProps = {
-  placeholder: "blur",
-  // 1x1 크기의 회색(#eeeeee) GIF
-  blurDataURL:
-    "data:image/gif;base64,R0lGODlhAQABAPAAAO7u7v///yH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==",
-} as const;
-
+/** 불러오는 동안 회색 바탕을 보여 주는 next/image */
 const Image = (props: ImageProps) => {
-  const { width, height, fill } = props;
-
-  // 'Image with src "..." is smaller than 40x40. Consider removing the "placeholder='blur'" property to improve performance' warning
-  const useBlurPlaceHolder = !(
-    !fill &&
-    Number(width) <= 40 &&
-    Number(height) <= 40
-  );
-
-  const newProps: ImageProps = Object.assign(
-    {},
-    useBlurPlaceHolder ? defaultBlurImageProps : {},
-    props,
-  );
-
-  return <NextImage {...newProps} />;
+  return <NextImage placeholder="blur" blurDataURL={GRAY_PIXEL} {...props} />;
 };
 
-export default memo(Image);
+export default Image;

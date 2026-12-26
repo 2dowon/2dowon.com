@@ -1,16 +1,15 @@
+import AutoLink from "@/components/common/AutoLink";
 import { slugify } from "@/utils/toc.util";
 import { evaluate } from "@mdx-js/mdx";
 import { MDXComponents } from "mdx/types";
-import { createElement, isValidElement, type ReactNode } from "react";
+import { isValidElement, type ReactNode } from "react";
 import * as runtime from "react/jsx-runtime";
 import rehypePrettyCode, { type Options } from "rehype-pretty-code";
 import remarkBreaks from "remark-breaks";
 import remarkGfm from "remark-gfm";
 import remarkUnwrapImages from "remark-unwrap-images";
 import Callout from "./Callout";
-import CustomCode from "./CustomCode";
 import CustomImage from "./CustomImage";
-import CustomLink from "./CustomLink";
 
 /** `## \`code\` 제목`처럼 인라인 요소가 섞인 헤딩에서도 순수 텍스트만 뽑아낸다. */
 function getTextFromChildren(children: ReactNode): string {
@@ -29,42 +28,33 @@ function getTextFromChildren(children: ReactNode): string {
   return "";
 }
 
-function createHeading(level: 1 | 2 | 3 | 4 | 5 | 6) {
+function createHeading(Tag: "h1" | "h2" | "h3" | "h4" | "h5" | "h6") {
   const Heading = ({ children }: { children?: ReactNode }) => {
     const slug = slugify(getTextFromChildren(children));
 
-    return createElement(
-      `h${level}`,
-      { id: slug },
-      [
-        createElement("a", {
-          href: `#${slug}`,
-          key: `link-${slug}`,
-          className: "anchor",
-        }),
-      ],
-      children,
+    return (
+      <Tag id={slug}>
+        <a href={`#${slug}`} className="anchor" />
+        {children}
+      </Tag>
     );
   };
 
-  Heading.displayName = `Heading${level}`;
+  Heading.displayName = `Heading(${Tag})`;
 
   return Heading;
 }
 
 const components: MDXComponents = {
-  h1: createHeading(1),
-  h2: createHeading(2),
-  h3: createHeading(3),
-  h4: createHeading(4),
-  h5: createHeading(5),
-  h6: createHeading(6),
-  a: CustomLink,
+  h1: createHeading("h1"),
+  h2: createHeading("h2"),
+  h3: createHeading("h3"),
+  h4: createHeading("h4"),
+  h5: createHeading("h5"),
+  h6: createHeading("h6"),
+  a: AutoLink,
   img: CustomImage,
-  pre: CustomCode,
-  hr: ({ ...props }: React.HTMLAttributes<HTMLHRElement>) => (
-    <hr aria-orientation="horizontal" {...props} className="my-[3rem]" />
-  ),
+  hr: () => <hr className="my-[3rem]" />,
   Callout,
 };
 
@@ -73,11 +63,7 @@ const prettyCodeOptions: Options = {
   theme: "github-dark-default",
 };
 
-const CustomMdx = async ({ source }: { source?: string }) => {
-  if (!source) {
-    return null;
-  }
-
+const CustomMdx = async ({ source }: { source: string }) => {
   const { default: Content } = await evaluate(source, {
     ...runtime,
     remarkPlugins: [remarkUnwrapImages, remarkGfm, remarkBreaks],

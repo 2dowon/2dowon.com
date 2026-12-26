@@ -15,7 +15,6 @@ const Header = () => {
             height={300}
             className="h-[2rem] w-[2rem] object-contain transition duration-300 ease-out group-hover:-translate-y-[2px] group-hover:drop-shadow-md group-active:translate-y-0 motion-reduce:transition-none motion-reduce:group-hover:translate-none pc:h-[2.25rem] pc:w-[2.25rem]"
           />
-          {/* <h1 className="text-xl font-semibold pc:text-2xl">2dowon</h1> */}
         </Link>
 
         <HeaderNav />
