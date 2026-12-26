@@ -3,6 +3,7 @@ export interface IMetadata {
   /** YYYY-MM-DD */
   date: string;
   summary: string;
+  /** 이미지 주소. 프론트매터에 적지 않으면 제목과 날짜로 만든 `/post/<slug>/cover.png`가 들어간다 */
   thumbnail: string;
   /** 주제 태그. 프론트매터에 배열로 작성한다 (e.g. `tags: ["react", "next.js"]`) */
   tags: string[];

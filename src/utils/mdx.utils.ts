@@ -5,6 +5,8 @@ import { IMetadata, IPost, ITag } from "./interfaces/mdx.interface";
 
 const POST_DIR = path.join(process.cwd(), "post");
 
+const getSlug = (fileName: string) => path.basename(fileName, ".mdx");
+
 /** 프론트매터의 tags를 항상 문자열 배열로 정규화한다 (배열 · 쉼표 문자열 모두 허용) */
 function normalizeTags(value: unknown): string[] {
   const rawTags = Array.isArray(value)
@@ -20,7 +22,10 @@ function normalizeTags(value: unknown): string[] {
   return Array.from(new Set(tags));
 }
 
-/** 프론트매터를 검사한다. 잘못 적은 글이 있으면 파일 이름과 함께 빌드를 멈춘다 */
+/**
+ * 프론트매터를 검사한다. 잘못 적은 글이 있으면 파일 이름과 함께 빌드를 멈춘다.
+ * thumbnail은 줄째로 빼면 자동으로 만든 이미지를 쓴다. 적어 놓고 비워 두면 실수로 보고 멈춘다.
+ */
 function parseMetadata(
   data: Record<string, unknown>,
   fileName: string,
@@ -46,7 +51,10 @@ function parseMetadata(
     title: getText("title"),
     date,
     summary: getText("summary"),
-    thumbnail: getText("thumbnail"),
+    thumbnail:
+      data.thumbnail === undefined
+        ? `/post/${getSlug(fileName)}/cover.png`
+        : getText("thumbnail"),
     tags: normalizeTags(data.tags),
   };
 }
@@ -57,7 +65,7 @@ function readPost(fileName: string): IPost {
   );
 
   return {
-    slug: path.basename(fileName, ".mdx"),
+    slug: getSlug(fileName),
     metadata: parseMetadata(data, fileName),
     content: content.trim(),
   };

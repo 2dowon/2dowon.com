@@ -37,7 +37,8 @@ thumbnail: "/static/images/post/writing/글-주소-cover.png"
 본문
 ```
 
-- `title`, `date`, `summary`, `thumbnail`이 빠지거나 `date`가 `YYYY-MM-DD`가 아니면 빌드가 멈춥니다.
+- `title`, `date`, `summary`가 빠지거나 `date`가 `YYYY-MM-DD`가 아니면 빌드가 멈춥니다.
+- `thumbnail`은 적지 않아도 됩니다. 줄째로 빼면 제목과 날짜로 이미지를 만들어 씁니다. 줄을 남기고 값을 비우면 빌드가 멈춥니다.
 - 이미지는 `public/static/images/post/writing`에 두고 `/static/images/...`로 적습니다. 파일이 없으면 빌드가 멈춥니다.
 - 새 태그의 표시 이름은 `src/data/tag.const.ts`에 추가합니다. 없으면 소문자로 보입니다.
 - `<Callout type="note" title="제목">`으로 강조 상자를 넣을 수 있습니다. `type`은 `note`, `tip`, `quote`, `danger` 중 하나입니다.
