@@ -73,11 +73,7 @@ const prettyCodeOptions: Options = {
   theme: "github-dark-default",
 };
 
-const CustomMdx = async ({ source }: { source?: string }) => {
-  if (!source) {
-    return null;
-  }
-
+const CustomMdx = async ({ source }: { source: string }) => {
   const { default: Content } = await evaluate(source, {
     ...runtime,
     remarkPlugins: [remarkUnwrapImages, remarkGfm, remarkBreaks],

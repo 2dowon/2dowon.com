@@ -5,13 +5,8 @@ import { IMetadata, IPost, ITag } from "./interfaces/mdx.interface";
 
 const POST_DIR = path.join(process.cwd(), "post");
 
-interface ParsedFrontmatter {
-  metadata: IMetadata;
-  content: string;
-}
-
 /** 프론트매터의 tags를 항상 문자열 배열로 정규화한다 (배열 · 쉼표 문자열 모두 허용) */
-function normalizeTags(value: unknown): string[] | undefined {
+function normalizeTags(value: unknown): string[] {
   const rawTags = Array.isArray(value)
     ? value
     : typeof value === "string"
@@ -22,66 +17,63 @@ function normalizeTags(value: unknown): string[] | undefined {
     .map((tag) => String(tag).trim().toLowerCase())
     .filter(Boolean);
 
-  return tags.length > 0 ? Array.from(new Set(tags)) : undefined;
+  return Array.from(new Set(tags));
 }
 
-function parseFrontmatter(fileContent: string): ParsedFrontmatter {
-  const { data, content } = matter(fileContent);
+/** 프론트매터를 검사한다. 잘못 적은 글이 있으면 파일 이름과 함께 빌드를 멈춘다 */
+function parseMetadata(
+  data: Record<string, unknown>,
+  fileName: string,
+): IMetadata {
+  const getText = (key: keyof IMetadata) => {
+    const value = data[key];
+    if (typeof value !== "string" || !value.trim()) {
+      throw new Error(
+        `post/${fileName}: 프론트매터의 "${key}" 값이 없거나 문자열이 아닙니다`,
+      );
+    }
+    return value;
+  };
+
+  const date = getText("date");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    throw new Error(
+      `post/${fileName}: 프론트매터의 "date"는 YYYY-MM-DD로 적어야 합니다`,
+    );
+  }
 
   return {
-    metadata: {
-      ...data,
-      tags: normalizeTags(data.tags),
-    } as IMetadata,
+    title: getText("title"),
+    date,
+    summary: getText("summary"),
+    thumbnail: getText("thumbnail"),
+    tags: normalizeTags(data.tags),
+  };
+}
+
+function readPost(fileName: string): IPost {
+  const { data, content } = matter(
+    fs.readFileSync(path.join(POST_DIR, fileName), "utf-8"),
+  );
+
+  return {
+    slug: path.basename(fileName, ".mdx"),
+    metadata: parseMetadata(data, fileName),
     content: content.trim(),
   };
 }
 
-function getMDXFiles(dir: string): string[] {
-  return fs.readdirSync(dir).filter((file) => path.extname(file) === ".mdx");
-}
-
-function readMDXFile(filePath: string): ParsedFrontmatter {
-  const rawContent = fs.readFileSync(filePath, "utf-8");
-  return parseFrontmatter(rawContent);
-}
-
-/** 최신 글이 먼저 오도록 정렬한다 */
-function sortByDateDesc(posts: IPost[]): IPost[] {
-  return [...posts].sort((a, b) =>
-    new Date(a.metadata.date) > new Date(b.metadata.date) ? -1 : 1,
-  );
-}
-
+/** 모든 글을 최신순으로 반환한다 */
 export function getPosts(): IPost[] {
-  const posts = getMDXFiles(POST_DIR).map((file) => {
-    const { metadata, content } = readMDXFile(path.join(POST_DIR, file));
-    const slug = path.basename(file, path.extname(file));
-
-    return {
-      metadata,
-      slug,
-      content,
-    };
-  });
-
-  return sortByDateDesc(posts);
+  return fs
+    .readdirSync(POST_DIR)
+    .filter((fileName) => path.extname(fileName) === ".mdx")
+    .map(readPost)
+    .sort((a, b) => b.metadata.date.localeCompare(a.metadata.date));
 }
 
-export function getPost(slug: string): IPost | null {
-  const filePath = path.join(POST_DIR, `${slug}.mdx`);
-
-  if (!fs.existsSync(filePath)) {
-    return null;
-  }
-
-  const { metadata, content } = readMDXFile(filePath);
-
-  return {
-    metadata,
-    slug,
-    content,
-  };
+export function getPost(slug: string): IPost | undefined {
+  return getPosts().find((post) => post.slug === slug);
 }
 
 /** 전체 글에서 쓰인 태그를 글 수가 많은 순으로 반환한다 */
@@ -89,7 +81,7 @@ export function getTags(): ITag[] {
   const countMap = new Map<string, number>();
 
   getPosts().forEach(({ metadata }) => {
-    metadata.tags?.forEach((tag) => {
+    metadata.tags.forEach((tag) => {
       countMap.set(tag, (countMap.get(tag) ?? 0) + 1);
     });
   });
@@ -100,7 +92,7 @@ export function getTags(): ITag[] {
 }
 
 export function getPostsByTag(tag: string): IPost[] {
-  return getPosts().filter(({ metadata }) => metadata.tags?.includes(tag));
+  return getPosts().filter(({ metadata }) => metadata.tags.includes(tag));
 }
 
 /** 공백·코드 블록을 뺀 글자 수로 읽는 시간을 어림한다 (분당 500자 기준) */
@@ -114,7 +106,7 @@ export function getRelatedPosts(slug: string, limit = 3): IPost[] {
   const posts = getPosts();
   const tags = posts.find((post) => post.slug === slug)?.metadata.tags ?? [];
   const overlap = (post: IPost) =>
-    post.metadata.tags?.filter((tag) => tags.includes(tag)).length ?? 0;
+    post.metadata.tags.filter((tag) => tags.includes(tag)).length;
 
   return posts
     .filter((post) => post.slug !== slug)

@@ -1,13 +1,13 @@
 import "@/styles/code.css";
 import "@/styles/prose.css";
 
-import { baseOpenGraph } from "@/data/site.const";
 import Giscus from "@/components/Giscus";
-import CustomMDX from "@/components/mdx/CustomMdx";
+import CustomMdx from "@/components/mdx/CustomMdx";
 import AuthorCard from "@/components/post/AuthorCard";
 import RelatedPosts from "@/components/post/RelatedPosts";
 import TableOfContents from "@/components/post/TableOfContents";
 import TagList from "@/components/post/TagList";
+import { baseOpenGraph } from "@/data/site.const";
 import { formatDate } from "@/utils/date.util";
 import { getPost, getPosts, getReadingMinutes } from "@/utils/mdx.utils";
 import { getTableOfContents } from "@/utils/toc.util";
@@ -20,7 +20,7 @@ interface IPostPageProps {
 export async function generateMetadata({ params }: IPostPageProps) {
   const { slug } = await params;
 
-  const post = getPosts().find((post) => post.slug === slug);
+  const post = getPost(slug);
   if (!post) {
     return;
   }
@@ -46,48 +46,39 @@ export async function generateMetadata({ params }: IPostPageProps) {
   };
 }
 
-export const dynamic = "force-static";
-export const revalidate = false;
+// 글은 모두 빌드할 때 만들어지므로 그 밖의 주소는 바로 404로 보낸다
+export const dynamicParams = false;
 
-export async function generateStaticParams() {
-  const posts = getPosts();
-
-  const blogPostList: { slug: string }[] = [];
-  for (const { slug } of posts) {
-    blogPostList.push({ slug });
-  }
-
-  return blogPostList;
+export function generateStaticParams() {
+  return getPosts().map(({ slug }) => ({ slug }));
 }
 
 export default async function PostPage({ params }: IPostPageProps) {
   const { slug } = await params;
   const post = getPost(slug);
-  const { metadata, content } = post ?? {};
-  const { title = "", date = "", tags = [] } = metadata ?? {};
-
   if (!post) {
     notFound();
   }
 
-  const tableOfContents = getTableOfContents(content!);
+  const { metadata, content } = post;
+  const { title, date, tags } = metadata;
 
   return (
     <section className="relative mx-[1rem] my-[1.5rem] pc:mx-auto pc:my-[3rem] pc:w-[50rem]">
       <div className="pb-[1rem] md:pb-[1.5rem]">
-        <h1 className="title text-2xl font-bold md:text-3xl">{title}</h1>
+        <h1 className="text-2xl font-bold md:text-3xl">{title}</h1>
 
         <p className="mt-[0.5rem] text-sm text-zinc-600 pc:mt-[1rem]">
-          {formatDate(date)} · {getReadingMinutes(content!)}분
+          {formatDate(date)} · {getReadingMinutes(content)}분
         </p>
 
         <TagList tags={tags} className="mt-[0.7rem]" />
       </div>
 
-      <TableOfContents items={tableOfContents} />
+      <TableOfContents items={getTableOfContents(content)} />
 
       <article className="prose">
-        <CustomMDX source={content!} />
+        <CustomMdx source={content} />
       </article>
 
       <AuthorCard className="mt-[5rem]" />
