@@ -3,7 +3,6 @@ import LinkExternal from "@/components/common/LinkExternal";
 import SubTitle from "@/components/common/SubTitle";
 import Title from "@/components/common/Title";
 import PageContainer from "@/components/layout/PageContainer";
-import Image from "next/image";
 import {
   activities,
   careers,
@@ -12,6 +11,8 @@ import {
   skills,
   type IHistoryItem,
 } from "@/data/resume.const";
+import { formatPeriod } from "@/utils/date.util";
+import Image from "next/image";
 
 export const metadata = {
   title: "About",
@@ -21,9 +22,11 @@ export const metadata = {
 const HistoryList = ({ items }: { items: IHistoryItem[] }) => {
   return (
     <ul className="space-y-[0.5rem] text-base leading-relaxed">
-      {items.map(({ period, content }) => (
+      {items.map(({ start, end, content }) => (
         <li key={content} className="flex flex-wrap gap-x-[0.7rem]">
-          <span className="shrink-0 text-gray-4">{period}</span>
+          <span className="shrink-0 text-gray-4">
+            {formatPeriod(start, end)}
+          </span>
           <span>{content}</span>
         </li>
       ))}
@@ -61,7 +64,9 @@ const Page = () => {
                   </LinkExternal>
                 </h3>
                 <span className="text-base text-gray-4">{career.role}</span>
-                <span className="text-sm text-gray-4">{career.period}</span>
+                <span className="text-sm text-gray-4">
+                  {formatPeriod(career.start, career.end)}
+                </span>
               </div>
               <p className="text-base leading-relaxed">{career.summary}</p>
             </div>
@@ -85,7 +90,9 @@ const Page = () => {
                   project.title
                 )}
               </h3>
-              <span className="text-sm text-gray-4">{project.period}</span>
+              <span className="text-sm text-gray-4">
+                {formatPeriod(project.start, project.end)}
+              </span>
             </div>
             <p className="text-base leading-relaxed">{project.description}</p>
           </li>
