@@ -4,8 +4,13 @@ import ArchivePostItem from "./ArchivePostItem";
 const ArchivePostList = ({ posts }: { posts: IPost[] }) => {
   return (
     <div className="flex flex-col space-y-[0.5rem] md:space-y-[1rem]">
-      {posts.map((post) => (
-        <ArchivePostItem key={`archive_post_${post.slug}`} post={post} />
+      {posts.map(({ slug, metadata }) => (
+        <ArchivePostItem
+          key={`archive_post_${slug}`}
+          href={`/post/${slug}`}
+          title={metadata.title}
+          date={metadata.date}
+        />
       ))}
     </div>
   );
