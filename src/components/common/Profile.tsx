@@ -10,8 +10,8 @@ import {
   linkedinLink,
   profileImageLink,
 } from "@/utils/const/url.const";
-import Link from "next/link";
 import Image from "../common/Image";
+import AutoLink from "./AutoLink";
 import ContactIcon from "./ContactIcon";
 
 export type TContactsType = "github" | "linkedin" | "email" | "blogHistory";
@@ -66,30 +66,18 @@ const Profile = ({ className = "" }: { className?: string }) => {
 
         <TooltipProvider delayDuration={0}>
           <div className="mt-[1rem] flex space-x-[1rem]">
-            {contactsMap.map(({ key, link, tooltipText, iconClassName }) => {
-              const isInternal = link.startsWith("/");
-
-              return (
-                <Tooltip key={key}>
-                  <TooltipTrigger asChild>
-                    <Link
-                      href={link}
-                      aria-label={tooltipText}
-                      target={isInternal ? undefined : "_blank"}
-                      rel={isInternal ? undefined : "noopener noreferrer"}
-                    >
-                      <ContactIcon
-                        iconType={key}
-                        iconClassName={iconClassName}
-                      />
-                    </Link>
-                  </TooltipTrigger>
-                  <TooltipContent side="bottom">
-                    <p>{tooltipText}</p>
-                  </TooltipContent>
-                </Tooltip>
-              );
-            })}
+            {contactsMap.map(({ key, link, tooltipText, iconClassName }) => (
+              <Tooltip key={key}>
+                <TooltipTrigger asChild>
+                  <AutoLink href={link} aria-label={tooltipText}>
+                    <ContactIcon iconType={key} iconClassName={iconClassName} />
+                  </AutoLink>
+                </TooltipTrigger>
+                <TooltipContent side="bottom">
+                  <p>{tooltipText}</p>
+                </TooltipContent>
+              </Tooltip>
+            ))}
           </div>
         </TooltipProvider>
       </div>
