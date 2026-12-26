@@ -2,6 +2,7 @@ import Divider from "@/components/common/Divider";
 import LinkExternal from "@/components/common/LinkExternal";
 import SubTitle from "@/components/common/SubTitle";
 import Title from "@/components/common/Title";
+import PageContainer from "@/components/layout/PageContainer";
 import Image from "next/image";
 import {
   activities,
@@ -32,7 +33,7 @@ const HistoryList = ({ items }: { items: IHistoryItem[] }) => {
 
 const Page = () => {
   return (
-    <section className="mx-[1rem] mt-[2rem] mb-[10rem] pc:mx-auto pc:mt-[3rem] pc:w-[50rem]">
+    <PageContainer>
       <Title>이도원</Title>
 
       <p className="text-base leading-relaxed font-semibold">
@@ -109,7 +110,7 @@ const Page = () => {
 
       <SubTitle>Education</SubTitle>
       <HistoryList items={educations} />
-    </section>
+    </PageContainer>
   );
 };
 

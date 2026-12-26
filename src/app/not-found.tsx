@@ -1,4 +1,5 @@
 import Title from "@/components/common/Title";
+import PageContainer from "@/components/layout/PageContainer";
 import Link from "next/link";
 
 export const metadata = {
@@ -7,7 +8,7 @@ export const metadata = {
 
 export default function NotFound() {
   return (
-    <section className="mx-[1rem] mt-[2rem] mb-[10rem] pc:mx-auto pc:mt-[3rem] pc:w-[50rem]">
+    <PageContainer>
       <Title>404</Title>
 
       <p className="mb-[1rem] text-base leading-relaxed">
@@ -20,6 +21,6 @@ export default function NotFound() {
       >
         홈으로 가기 →
       </Link>
-    </section>
+    </PageContainer>
   );
 }

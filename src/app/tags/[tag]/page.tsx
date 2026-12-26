@@ -1,4 +1,5 @@
 import Title from "@/components/common/Title";
+import PageContainer from "@/components/layout/PageContainer";
 import ArchivePostList from "@/components/post/ArchivePostList";
 import TagFilter from "@/components/post/TagFilter";
 import { getTagLabel } from "@/utils/const/tag.const";
@@ -33,7 +34,7 @@ export default async function Page({ params }: ITagPageProps) {
   }
 
   return (
-    <section className="mx-[1rem] mt-[2rem] mb-[10rem] pc:mx-auto pc:mt-[3rem] pc:w-[50rem]">
+    <PageContainer>
       <Title>#{getTagLabel(tag)}</Title>
 
       <TagFilter activeTag={tag} className="mb-[3rem]" />
@@ -41,6 +42,6 @@ export default async function Page({ params }: ITagPageProps) {
       <p className="mb-[1rem] text-sm text-gray-4">{posts.length}개의 글</p>
 
       <ArchivePostList posts={posts} />
-    </section>
+    </PageContainer>
   );
 }
