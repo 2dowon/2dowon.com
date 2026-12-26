@@ -14,12 +14,14 @@ pnpm dev
 | 명령어           | 하는 일                         |
 | ---------------- | ------------------------------- |
 | `pnpm dev`       | 개발 서버를 켠다                |
-| `pnpm build`     | 배포용으로 빌드한다             |
+| `pnpm build`     | 배포용으로 빌드하고 검사한다    |
 | `pnpm lint`      | ESLint로 코드를 검사한다        |
 | `pnpm typecheck` | 타입을 검사한다                 |
 | `pnpm format`    | Prettier로 코드 모양을 정리한다 |
 
 PR을 올리면 GitHub Actions가 린트, 타입, 코드 모양을 검사합니다.
+
+`pnpm build`는 빌드한 뒤 `scripts/check-build.mjs`로 모든 화면을 열어 봅니다. 사이트맵과 RSS의 글 주소, 사이트 안의 링크와 목차, 이미지, 공유 미리보기 이미지 중 하나라도 열리지 않으면 어디에 적힌 주소인지 모두 보여 주고 멈춥니다. Vercel도 이 명령으로 빌드하므로 배포까지 멈춥니다. 다른 사이트로 가는 링크는 검사하지 않습니다.
 
 ## 글 쓰기
 
@@ -66,6 +68,7 @@ date: "2025-03-17"
 post/            글 (MDX)
 note/            짧은 글 (MDX)
 public/static/   이미지
+scripts/         빌드한 결과를 검사하는 스크립트
 src/
   app/           페이지, RSS, 사이트맵
   components/    컴포넌트
