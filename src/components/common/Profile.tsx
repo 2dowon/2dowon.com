@@ -10,42 +10,43 @@ import {
   linkedinLink,
   profileImageLink,
 } from "@/data/url.const";
-import Image from "../common/Image";
+import { Layers } from "lucide-react";
+import EmailIcon from "../icons/EmailIcon";
+import GithubIcon from "../icons/GithubIcon";
+import LinkedinIcon from "../icons/LinkedinIcon";
 import AutoLink from "./AutoLink";
-import ContactIcon from "./ContactIcon";
-
-export type TContactsType = "github" | "linkedin" | "email" | "blogHistory";
+import Image from "./Image";
 
 interface IContact {
-  key: TContactsType;
-  link: string;
-  tooltipText: string;
+  label: string;
+  href: string;
+  Icon: React.ComponentType<{ className?: string }>;
   iconClassName: string;
 }
 
-const contactsMap: IContact[] = [
+const contacts: IContact[] = [
   {
-    key: "github",
-    link: githubLink,
-    tooltipText: "Github",
+    label: "Github",
+    href: githubLink,
+    Icon: GithubIcon,
     iconClassName: "h-[1.3rem] w-[1.3rem]",
   },
   {
-    key: "linkedin",
-    link: linkedinLink,
-    tooltipText: "LinkedIn",
+    label: "LinkedIn",
+    href: linkedinLink,
+    Icon: LinkedinIcon,
     iconClassName: "h-[1.3rem] w-[1.3rem]",
   },
   {
-    key: "email",
-    link: `mailto:${email}`,
-    tooltipText: email,
+    label: email,
+    href: `mailto:${email}`,
+    Icon: EmailIcon,
     iconClassName: "h-[1.5rem] w-[1.5rem]",
   },
   {
-    key: "blogHistory",
-    link: "/blog-history",
-    tooltipText: "Blog History",
+    label: "Blog History",
+    href: "/blog-history",
+    Icon: Layers,
     iconClassName: "h-[1.5rem] w-[1.5rem]",
   },
 ];
@@ -66,15 +67,17 @@ const Profile = ({ className = "" }: { className?: string }) => {
 
         <TooltipProvider delayDuration={0}>
           <div className="mt-[1rem] flex space-x-[1rem]">
-            {contactsMap.map(({ key, link, tooltipText, iconClassName }) => (
-              <Tooltip key={key}>
+            {contacts.map(({ label, href, Icon, iconClassName }) => (
+              <Tooltip key={href}>
                 <TooltipTrigger asChild>
-                  <AutoLink href={link} aria-label={tooltipText}>
-                    <ContactIcon iconType={key} iconClassName={iconClassName} />
+                  <AutoLink href={href} aria-label={label}>
+                    <div className="h-[1.3rem] w-[1.3rem]">
+                      <Icon className={iconClassName} />
+                    </div>
                   </AutoLink>
                 </TooltipTrigger>
                 <TooltipContent side="bottom">
-                  <p>{tooltipText}</p>
+                  <p>{label}</p>
                 </TooltipContent>
               </Tooltip>
             ))}
