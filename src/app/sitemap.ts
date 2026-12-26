@@ -25,7 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: getPostsByTag(name)[0]?.metadata.date,
     })),
     ...posts.map(({ slug, metadata }) => ({
-      url: `${baseUrl}/post/${slug}`,
+      url: `${baseUrl}/post/${encodeURIComponent(slug)}`,
       lastModified: metadata.date,
     })),
     ...notes.map(({ slug, metadata }) => ({
