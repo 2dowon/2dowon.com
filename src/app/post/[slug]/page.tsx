@@ -17,7 +17,8 @@ interface IPostPageProps {
 }
 
 export async function generateMetadata({ params }: IPostPageProps) {
-  const { slug } = await params;
+  // 파일 이름이 한글이면 주소에서는 인코딩되어 들어온다
+  const slug = decodeURIComponent((await params).slug);
 
   const post = getPost(slug);
   if (!post) {
@@ -53,7 +54,7 @@ export function generateStaticParams() {
 }
 
 export default async function PostPage({ params }: IPostPageProps) {
-  const { slug } = await params;
+  const slug = decodeURIComponent((await params).slug);
   const post = getPost(slug);
   if (!post) {
     notFound();

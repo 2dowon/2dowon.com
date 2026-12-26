@@ -20,8 +20,8 @@ export function GET() {
     .map(
       ({ slug, metadata }) => `<item>
   <title>${escapeXml(metadata.title)}</title>
-  <link>${baseUrl}/post/${slug}</link>
-  <guid>${baseUrl}/post/${slug}</guid>
+  <link>${baseUrl}/post/${encodeURIComponent(slug)}</link>
+  <guid>${baseUrl}/post/${encodeURIComponent(slug)}</guid>
   <pubDate>${new Date(metadata.date).toUTCString()}</pubDate>
   <description>${escapeXml(metadata.summary)}</description>
 </item>`,
