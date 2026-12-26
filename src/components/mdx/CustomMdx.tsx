@@ -54,7 +54,6 @@ const components: MDXComponents = {
   h5: createHeading("h5"),
   h6: createHeading("h6"),
   a: AutoLink,
-  img: CustomImage,
   hr: () => <hr className="my-[3rem]" />,
   Callout,
   ...articleComponents,
@@ -65,14 +64,28 @@ const prettyCodeOptions: Options = {
   theme: "github-dark-default",
 };
 
-const CustomMdx = async ({ source }: { source: string }) => {
+const CustomMdx = async ({
+  source,
+  postSlug,
+}: {
+  source: string;
+  /** 본문의 `./그림.png`를 찾을 글 폴더 */
+  postSlug?: string;
+}) => {
   const { default: Content } = await evaluate(source, {
     ...runtime,
     remarkPlugins: [remarkUnwrapImages, remarkGfm, remarkBreaks],
     rehypePlugins: [[rehypePrettyCode, prettyCodeOptions]],
   });
 
-  return <Content components={components} />;
+  return (
+    <Content
+      components={{
+        ...components,
+        img: (props) => <CustomImage {...props} postSlug={postSlug} />,
+      }}
+    />
+  );
 };
 
 export default CustomMdx;

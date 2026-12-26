@@ -12,8 +12,50 @@ import { readPrepared } from "./prepared.util.ts";
 import { getTableOfContents } from "./toc.util.ts";
 
 const POST_DIR = path.join(process.cwd(), "post");
+const PUBLIC_DIR = path.join(process.cwd(), "public");
 
-const getSlug = (fileName: string) => path.basename(fileName, ".mdx");
+/** 글은 `post/글-주소/index.mdx`에 둔다. post 바로 아래에 둔 글은 조용히 빠지지 않게 빌드를 멈춘다 */
+function isPostDir(name: string): boolean {
+  if (path.extname(name) === ".mdx") {
+    throw new Error(
+      `post/${name}: 글은 post/${path.basename(name, ".mdx")}/index.mdx에 두어야 합니다`,
+    );
+  }
+
+  return fs.statSync(path.join(POST_DIR, name)).isDirectory();
+}
+
+/**
+ * 글에 적은 이미지의 주소와 파일 위치를 찾는다. 파일이 없으면 빌드를 멈춰 깨진 이미지가 배포되지 않게 한다.
+ * `./그림.png`는 글 폴더에서, `/static/...`은 public에서 찾는다. 외부 이미지는 주소를 그대로 돌려준다.
+ */
+export function getPostImage(
+  imagePath: string,
+  slug = "",
+): { url: string; filePath?: string } {
+  if (/^[a-z]+:/i.test(imagePath)) {
+    return { url: imagePath };
+  }
+
+  const isInPublic = imagePath.startsWith("/");
+  const filePath = isInPublic
+    ? path.join(PUBLIC_DIR, imagePath)
+    : path.join(POST_DIR, slug, imagePath);
+
+  // 서버 함수에는 이미지와 public을 담지 않으므로(next.config.mjs) 그때는 검사하지 않는다
+  if (fs.existsSync(PUBLIC_DIR) && !fs.existsSync(filePath)) {
+    throw new Error(
+      `${path.relative(process.cwd(), filePath)}: 글에 적은 이미지 파일이 없습니다${slug && ` (글 주소: ${slug})`}`,
+    );
+  }
+
+  // 글 폴더의 이미지는 next.config.mjs가 public/static/post에 맞춰 둔다
+  const url = isInPublic
+    ? imagePath
+    : path.posix.join("/static/post", slug, imagePath);
+
+  return { url: url.split("/").map(encodeURIComponent).join("/"), filePath };
+}
 
 /** 프론트매터의 tags를 항상 문자열 배열로 정규화한다 (배열 · 쉼표 문자열 모두 허용) */
 function normalizeTags(value: unknown): string[] {
@@ -31,18 +73,15 @@ function normalizeTags(value: unknown): string[] {
 }
 
 /**
- * 프론트매터를 검사한다. 잘못 적은 글이 있으면 파일 이름과 함께 빌드를 멈춘다.
+ * 프론트매터를 검사한다. 잘못 적은 글이 있으면 글 주소와 함께 빌드를 멈춘다.
  * thumbnail은 줄째로 빼면 자동으로 만든 이미지를 쓴다. 적어 놓고 비워 두면 실수로 보고 멈춘다.
  */
-function parseMetadata(
-  data: Record<string, unknown>,
-  fileName: string,
-): IMetadata {
+function parseMetadata(data: Record<string, unknown>, slug: string): IMetadata {
   const getText = (key: keyof IMetadata) => {
     const value = data[key];
     if (typeof value !== "string" || !value.trim()) {
       throw new Error(
-        `post/${fileName}: 프론트매터의 "${key}" 값이 없거나 문자열이 아닙니다`,
+        `post/${slug}/index.mdx: 프론트매터의 "${key}" 값이 없거나 문자열이 아닙니다`,
       );
     }
     return value;
@@ -51,7 +90,7 @@ function parseMetadata(
   const date = getText("date");
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
     throw new Error(
-      `post/${fileName}: 프론트매터의 "date"는 YYYY-MM-DD로 적어야 합니다`,
+      `post/${slug}/index.mdx: 프론트매터의 "date"는 YYYY-MM-DD로 적어야 합니다`,
     );
   }
 
@@ -61,20 +100,20 @@ function parseMetadata(
     summary: getText("summary"),
     thumbnail:
       data.thumbnail === undefined
-        ? `/post/${getSlug(fileName)}/cover.png`
-        : getText("thumbnail"),
+        ? `/post/${encodeURIComponent(slug)}/cover.png`
+        : getPostImage(getText("thumbnail"), slug).url,
     tags: normalizeTags(data.tags),
   };
 }
 
-function readPost(fileName: string): IPost {
+function readPost(slug: string): IPost {
   const { data, content } = matter(
-    fs.readFileSync(path.join(POST_DIR, fileName), "utf-8"),
+    fs.readFileSync(path.join(POST_DIR, slug, "index.mdx"), "utf-8"),
   );
 
   return {
-    slug: getSlug(fileName),
-    metadata: parseMetadata(data, fileName),
+    slug,
+    metadata: parseMetadata(data, slug),
     content: content.trim(),
   };
 }
@@ -83,7 +122,7 @@ function readPost(fileName: string): IPost {
 function loadPosts(): IPost[] {
   return fs
     .readdirSync(POST_DIR)
-    .filter((fileName) => path.extname(fileName) === ".mdx")
+    .filter(isPostDir)
     .map(readPost)
     .sort((a, b) => b.metadata.date.localeCompare(a.metadata.date));
 }

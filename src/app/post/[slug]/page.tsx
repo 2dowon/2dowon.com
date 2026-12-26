@@ -79,7 +79,7 @@ export default async function PostPage({ params }: IPostPageProps) {
       <TableOfContents items={readingInfo?.toc ?? []} />
 
       <article className="prose">
-        <CustomMdx source={content} />
+        <CustomMdx source={content} postSlug={slug} />
       </article>
 
       <AuthorCard className="mt-[5rem]" />
