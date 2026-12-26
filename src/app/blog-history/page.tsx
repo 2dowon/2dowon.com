@@ -8,7 +8,7 @@ export const metadata = {
 
 export default function Page() {
   return (
-    <section className="mx-[1rem] mb-[10rem] mt-[2rem] pc:mx-auto pc:mt-[3rem] pc:w-[50rem]">
+    <section className="mx-[1rem] mt-[2rem] mb-[10rem] pc:mx-auto pc:mt-[3rem] pc:w-[50rem]">
       <Title>Blog History</Title>
 
       <p className="mb-[2rem] text-base leading-relaxed">

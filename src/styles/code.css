@@ -1,3 +1,5 @@
+@reference "./global.css";
+
 .prose pre {
   @apply text-sm;
   line-height: 1.5;
@@ -51,16 +53,16 @@ code[data-line-numbers] > span[data-line]::before {
 }
 
 code span[data-highlighted-line] {
-  @apply bg-slate-500 bg-opacity-50 py-[0.2rem];
+  @apply bg-slate-500/50 py-[0.2rem];
 }
 
 /* inline code block style */
 :not(pre) > span[data-rehype-pretty-code-figure] > code {
-  @apply mx-[0.2rem] rounded px-[0.4rem] py-[0.2rem] align-middle;
+  @apply mx-[0.2rem] rounded-sm px-[0.4rem] py-[0.2rem] align-middle;
 }
 
 :not(pre) > p > code {
-  @apply mx-[0.2rem] rounded border px-[0.4rem] py-[0.1rem];
+  @apply mx-[0.2rem] rounded-sm border px-[0.4rem] py-[0.1rem];
 }
 
 pre::-webkit-scrollbar {

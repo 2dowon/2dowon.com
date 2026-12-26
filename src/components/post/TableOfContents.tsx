@@ -21,9 +21,7 @@ const TableOfContentsItem = ({
         <a href={url} className="no-underline">
           <span
             className={`transition-colors ${depth === 0 ? "text-xs" : "text-[0.6875rem]"} ${
-              isActive
-                ? "font-medium text-tx"
-                : "text-gray-4 hover:text-tx dark:text-black-8"
+              isActive ? "font-medium text-tx" : "text-gray-4 hover:text-tx"
             }`}
           >
             {title}
@@ -99,9 +97,9 @@ const TableOfContents = ({ items }: { items: ITocItem[] }) => {
         </ul>
       </details>
 
-      <nav className="absolute left-full top-0 hidden h-full xl:block">
-        <div className="sticky top-[calc(var(--header-height)+2rem)] w-[14rem] pl-[3rem] duration-500 animate-in fade-in slide-in-from-left-2">
-          <h2 className="text-[0.625rem] font-medium tracking-widest text-gray-4 dark:text-black-8">
+      <nav className="absolute top-0 left-full hidden h-full xl:block">
+        <div className="sticky top-[calc(var(--header-height)+2rem)] w-[14rem] animate-in pl-[3rem] duration-500 fade-in slide-in-from-left-2">
+          <h2 className="text-[0.625rem] font-medium tracking-widest text-gray-4">
             ON THIS PAGE
           </h2>
 

@@ -32,10 +32,10 @@ const HistoryList = ({ items }: { items: IHistoryItem[] }) => {
 
 const Page = () => {
   return (
-    <section className="mx-[1rem] mb-[10rem] mt-[2rem] pc:mx-auto pc:mt-[3rem] pc:w-[50rem]">
+    <section className="mx-[1rem] mt-[2rem] mb-[10rem] pc:mx-auto pc:mt-[3rem] pc:w-[50rem]">
       <Title>이도원</Title>
 
-      <p className="text-base font-semibold leading-relaxed">
+      <p className="text-base leading-relaxed font-semibold">
         Frontend Developer · Seoul
       </p>
 
