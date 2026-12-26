@@ -43,6 +43,24 @@ thumbnail: "/static/images/post/writing/글-주소-cover.png"
 - 새 태그의 표시 이름은 `src/data/tag.const.ts`에 추가합니다. 없으면 소문자로 보입니다.
 - `<Callout type="note" title="제목">`으로 강조 상자를 넣을 수 있습니다. `type`은 `note`, `tip`, `quote`, `danger` 중 하나입니다.
 
+### 본문에 예제 넣기
+
+직접 눌러 보는 예제처럼 글 하나에서만 쓰는 컴포넌트는 `src/components/article` 아래에 글마다 폴더를 만들어 둡니다.
+
+1. `src/components/article/글-주소/CounterDemo.tsx`를 만듭니다.
+2. `src/components/article/index.ts`에 등록합니다.
+
+   ```ts
+   import dynamic from "next/dynamic";
+
+   export const CounterDemo = dynamic(() => import("./글-주소/CounterDemo"));
+   ```
+
+3. 본문에 `<CounterDemo />`라고 적습니다.
+
+- 이름은 모든 글이 함께 쓰므로 겹치지 않게 짓습니다. 등록하지 않은 이름을 쓰면 빌드가 멈춥니다.
+- 글 세 편 이상에서 쓰게 되면 `src/components/mdx`로 옮기고 `CustomMdx.tsx`의 `components`에 더합니다.
+
 ## 짧은 글 쓰기
 
 `note` 폴더에 `글-주소.mdx` 파일을 만듭니다. 폴더가 없으면 새로 만듭니다. 파일 이름이 그대로 `/notes/글-주소`가 됩니다.
