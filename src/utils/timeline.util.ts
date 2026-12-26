@@ -2,7 +2,7 @@ import { blogVersions } from "@/data/blogHistory.const";
 import { activities, careers, educations, projects } from "@/data/resume.const";
 import { talks } from "@/data/talks.const";
 import { tilPosts } from "@/data/tilPosts.const";
-import { getPosts, getReadingMinutes } from "./mdx.utils";
+import { getPosts } from "./mdx.utils";
 import { getNotes } from "./note.util";
 
 export interface ITimelineItem {
@@ -57,19 +57,19 @@ export function formatTimelineDate(date: string): string {
 /** 글과 이력을 한 줄기로 섞어 최근 연도부터 반환한다 */
 export function getTimeline(): ITimelineYear[] {
   const items: ITimelineItem[] = [
-    ...getPosts().map(({ slug, metadata, content }): ITimelineItem => ({
+    ...getPosts().map(({ slug, metadata, readingMinutes }): ITimelineItem => ({
       type: "글",
       date: metadata.date,
       title: metadata.title,
       href: `/post/${slug}`,
-      readingMinutes: getReadingMinutes(content),
+      readingMinutes,
     })),
-    ...getNotes().map(({ slug, metadata, content }): ITimelineItem => ({
+    ...getNotes().map(({ slug, metadata, readingMinutes }): ITimelineItem => ({
       type: "짧은 글",
       date: metadata.date,
       title: metadata.title,
       href: `/notes/${slug}`,
-      readingMinutes: getReadingMinutes(content),
+      readingMinutes,
     })),
     ...getTilItems(),
     ...careers.map(({ company, start }): ITimelineItem => ({
