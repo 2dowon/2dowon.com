@@ -7,7 +7,6 @@ import CustomMdx from "@/components/mdx/CustomMdx";
 import { baseOpenGraph } from "@/data/site.const";
 import { getTagLabel } from "@/data/tag.const";
 import { formatDate } from "@/utils/date.util";
-import { getReadingMinutes } from "@/utils/mdx.utils";
 import { getNote, getNotes } from "@/utils/note.util";
 import { notFound } from "next/navigation";
 
@@ -52,7 +51,7 @@ export default async function NotePage({ params }: INotePageProps) {
     notFound();
   }
 
-  const { metadata, content } = note;
+  const { metadata, content, readingMinutes } = note;
   const { title, date, tags } = metadata;
 
   return (
@@ -60,7 +59,7 @@ export default async function NotePage({ params }: INotePageProps) {
       <h1 className="text-2xl font-bold md:text-3xl">{title}</h1>
 
       <p className="mt-[0.5rem] text-sm text-zinc-600 pc:mt-[1rem]">
-        {formatDate(date)} · {getReadingMinutes(content)}분
+        {formatDate(date)} · {readingMinutes}분
         {/* 태그 화면에는 글만 모으므로 링크 없이 이름만 적는다 */}
         {tags.length > 0 &&
           ` · ${tags.map((tag) => `#${getTagLabel(tag)}`).join(" ")}`}

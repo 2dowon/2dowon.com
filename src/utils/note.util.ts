@@ -1,12 +1,18 @@
 import fs from "fs";
 import matter from "gray-matter";
 import path from "path";
-import { IMetadata, IPost } from "./interfaces/mdx.interface";
+import type {
+  IMetadata,
+  IPost,
+  IReadingInfo,
+} from "./interfaces/mdx.interface";
+import { addReadingInfo } from "./mdx.utils.ts";
+import { readPrepared } from "./prepared.util.ts";
 
 const NOTE_DIR = path.join(process.cwd(), "note");
 
 /** 요약과 썸네일 없이 제목과 날짜만으로 올리는 짧은 글 */
-export interface INote extends Pick<IPost, "slug" | "content"> {
+export interface INote extends Pick<IPost, "slug" | "content">, IReadingInfo {
   metadata: Pick<IMetadata, "title" | "date" | "tags">;
 }
 
@@ -49,15 +55,15 @@ function readNote(fileName: string): INote {
     fs.readFileSync(path.join(NOTE_DIR, fileName), "utf-8"),
   );
 
-  return {
+  return addReadingInfo({
     slug: path.basename(fileName, ".mdx"),
     metadata: parseMetadata(data, fileName),
     content: content.trim(),
-  };
+  });
 }
 
-/** 모든 짧은 글을 최신순으로 반환한다 */
-export function getNotes(): INote[] {
+/** 짧은 글 파일을 모두 읽고 검사해 최신순으로 반환한다. 빌드 전 스크립트와 개발 서버가 함께 쓴다 */
+export function loadNotes(): INote[] {
   // git은 빈 폴더를 담지 못해, 짧은 글이 하나도 없으면 폴더도 없다
   if (!fs.existsSync(NOTE_DIR)) {
     return [];
@@ -68,6 +74,13 @@ export function getNotes(): INote[] {
     .filter((fileName) => path.extname(fileName) === ".mdx")
     .map(readNote)
     .sort((a, b) => b.metadata.date.localeCompare(a.metadata.date));
+}
+
+/** 모든 짧은 글을 최신순으로 반환한다. 개발할 때는 고친 글이 바로 보이도록 매번 다시 읽는다 */
+export function getNotes(): INote[] {
+  return process.env.NODE_ENV === "production"
+    ? readPrepared().notes
+    : loadNotes();
 }
 
 export function getNote(slug: string): INote | undefined {

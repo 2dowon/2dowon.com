@@ -1,7 +1,15 @@
 import fs from "fs";
 import matter from "gray-matter";
 import path from "path";
-import { IMetadata, IPost, ITag } from "./interfaces/mdx.interface";
+import type {
+  IMetadata,
+  IPost,
+  IPreparedPost,
+  IReadingInfo,
+  ITag,
+} from "./interfaces/mdx.interface";
+import { readPrepared } from "./prepared.util.ts";
+import { getTableOfContents } from "./toc.util.ts";
 
 const POST_DIR = path.join(process.cwd(), "post");
 
@@ -71,13 +79,41 @@ function readPost(fileName: string): IPost {
   };
 }
 
-/** 모든 글을 최신순으로 반환한다 */
-export function getPosts(): IPost[] {
+/** 글 파일을 모두 읽고 검사해 최신순으로 반환한다 */
+function loadPosts(): IPost[] {
   return fs
     .readdirSync(POST_DIR)
     .filter((fileName) => path.extname(fileName) === ".mdx")
     .map(readPost)
     .sort((a, b) => b.metadata.date.localeCompare(a.metadata.date));
+}
+
+/** 본문에서 읽는 시간과 목차를 계산해 더한다 */
+export function addReadingInfo<T extends Pick<IPost, "content">>(
+  source: T,
+): T & IReadingInfo {
+  return {
+    ...source,
+    readingMinutes: getReadingMinutes(source.content),
+    toc: getTableOfContents(source.content),
+  };
+}
+
+/** 글 파일을 직접 읽는다. 빌드 전 스크립트와 개발 서버가 함께 써서 두 결과가 같다 */
+export function loadPreparedPosts(): IPreparedPost[] {
+  return loadPosts().map(addReadingInfo);
+}
+
+/** 모든 글을 최신순으로 반환한다. 개발할 때는 고친 글이 바로 보이도록 매번 다시 읽는다 */
+export function getPosts(): IPreparedPost[] {
+  return process.env.NODE_ENV === "production"
+    ? readPrepared().posts
+    : loadPreparedPosts();
+}
+
+/** 글 화면에 보이는 읽는 시간과 목차 */
+export function getReadingInfo(slug: string): IReadingInfo | undefined {
+  return getPosts().find((post) => post.slug === slug);
 }
 
 export function getPost(slug: string): IPost | undefined {

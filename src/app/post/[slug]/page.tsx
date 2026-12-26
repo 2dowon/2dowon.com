@@ -9,8 +9,7 @@ import TableOfContents from "@/components/post/TableOfContents";
 import TagList from "@/components/post/TagList";
 import { baseOpenGraph } from "@/data/site.const";
 import { formatDate } from "@/utils/date.util";
-import { getPost, getPosts, getReadingMinutes } from "@/utils/mdx.utils";
-import { getTableOfContents } from "@/utils/toc.util";
+import { getPost, getPosts, getReadingInfo } from "@/utils/mdx.utils";
 import { notFound } from "next/navigation";
 
 interface IPostPageProps {
@@ -62,6 +61,7 @@ export default async function PostPage({ params }: IPostPageProps) {
 
   const { metadata, content } = post;
   const { title, date, tags } = metadata;
+  const readingInfo = getReadingInfo(post.slug);
 
   return (
     <section className="relative mx-[1rem] my-[1.5rem] pc:mx-auto pc:my-[3rem] pc:w-[50rem]">
@@ -69,13 +69,13 @@ export default async function PostPage({ params }: IPostPageProps) {
         <h1 className="text-2xl font-bold md:text-3xl">{title}</h1>
 
         <p className="mt-[0.5rem] text-sm text-zinc-600 pc:mt-[1rem]">
-          {formatDate(date)} · {getReadingMinutes(content)}분
+          {formatDate(date)} · {readingInfo?.readingMinutes}분
         </p>
 
         <TagList tags={tags} className="mt-[0.7rem]" />
       </div>
 
-      <TableOfContents items={getTableOfContents(content)} />
+      <TableOfContents items={readingInfo?.toc ?? []} />
 
       <article className="prose">
         <CustomMdx source={content} />

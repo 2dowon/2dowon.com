@@ -1,4 +1,4 @@
-import { ITocItem } from "./interfaces/mdx.interface";
+import type { ITocItem } from "./interfaces/mdx.interface";
 
 export function slugify(text: string): string {
   return text

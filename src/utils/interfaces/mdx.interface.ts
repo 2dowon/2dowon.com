@@ -26,3 +26,11 @@ export interface IPost {
   slug: string;
   content: string;
 }
+
+/** 본문에서 미리 계산해 두는 값 */
+export interface IReadingInfo {
+  readingMinutes: number;
+  toc: ITocItem[];
+}
+
+export interface IPreparedPost extends IPost, IReadingInfo {}
