@@ -3,7 +3,7 @@ title: "SSR이 SEO에서 유리한 점"
 date: "2025-01-31"
 tags: ["seo"]
 summary: "SSR이 CSR보다 왜 SEO에서 유리할까?"
-thumbnail: "/static/images/post/writing/is-ssr-good-for-seo-cover.png"
+thumbnail: "./is-ssr-good-for-seo-cover.png"
 ---
 
 마케팅 비용없이도 Organic Traffic 확보가 가능하기에 SEO에 대한 관심이 점점 높아지고 있다. 사실 해외에서는 SEO가 너무 당연하지만, 국내에서는 최근 몇 년 사이에 중요도가 많이 올라갔다고 느껴진다. 아무래도 검색엔진 중에서 구글의 국내 점유율이 많이 증가하고 있는 덕분이지 않을까!
@@ -20,12 +20,12 @@ thumbnail: "/static/images/post/writing/is-ssr-good-for-seo-cover.png"
 ## CSR과 SSR
 
 ### CSR (Client Side Rendering)
-![](/static/images/post/writing/is-ssr-good-for-seo-1.jpeg)
+![](./is-ssr-good-for-seo-1.jpeg)
 
 CSR은 렌더링하는 주체가 클라이언트인 경우로, HTML, JS, CSS 등을 서버로부터 받아서 내용을 보여준다. CSR은 한번 로딩되면 빠른 UX를 제공하고 서버의 부하가 적다는 장점이 있지만, 서버로부터 모든 자원을 다 받은 후에 렌더링하기 때문에 일반적으로 페이지 로딩 시간이 길고 (서버 응답시간이 느리다면 더 길다), 초기에 빈 HTML을 받아서 사용하기 때문에 SEO 관점에서도 좋지 않다는 단점이 있다.
 
 ### SSR (Server Side Rendering)
-![](/static/images/post/writing/is-ssr-good-for-seo-2.jpeg)
+![](./is-ssr-good-for-seo-2.jpeg)
 
 SSR은 렌더링하는 주체가 서버로 유저가 페이지를 요청할 때마다 서버에서 렌더된 HTML을 응답받은 후 JS 등 자원을 받아 유저에게 UX를 제공한다. 그렇기 때문에 CSR과 반대로 페이지 로딩시간이 빠르고, SEO 관점에서도 좋다. 데이터를 서버에서 가져오기 때문에 보안도 뛰어나고, FCP, LCP, CLS와 같은 웹 성능 지표 향상에도 좋다. (FID 지표는 악화된다.) 
 하지만 JS를 뒤늦게 받아오기 때문에 유저 인터랙션이 필요한 경우에는 속도가 느리고, 서버의 부담이 증가한다는 단점이 있다.

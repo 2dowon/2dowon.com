@@ -3,7 +3,7 @@ title: "Next.js App Router에서 페이지 이동 감지하기"
 date: "2024-06-16"
 tags: ["next.js", "react"]
 summary: "web api와 custom hook을 이용해 Next.js App Router에서 페이지 이동 감지해 벗어나기 전에 모달 띄우기"
-thumbnail: "/static/images/post/writing/detect-page-navigation-in-next-app-router-cover.png"
+thumbnail: "./detect-page-navigation-in-next-app-router-cover.png"
 ---
 
 <Callout type="danger">
@@ -111,7 +111,7 @@ Next.js App Router에서 페이지가 이동했는지를 구현하는 것이 꽤
 도입 직후 처음에는 적용해보고 '오 잘되네?'라고 생각했는데... ㅎㅎ
 해당 라이브러리에서는 아래 이미지처럼  `_blank`를 통해 새 창으로 여는 경우에도 네비게이션 이동으로 감지하는 이슈가 존재했다.
 
-![detect-page-navigation-in-next-app-router.png](/static/images/post/writing/detect-page-navigation-in-next-app-router.png)
+![detect-page-navigation-in-next-app-router.png](./detect-page-navigation-in-next-app-router.png)
 
 내가 현재 만들고 있는 쇼핑리스트 기능에서는 수정하면서 현재 페이지를 벗어나는 것은 안되지만, 쇼핑리스트에 추가한 제품들을 클릭했을 때는 해당 제품들의 상세 페이지나 구매 페이지 등을 새 창으로 열어서 보는 것은 가능하기 때문이다. 즉, 새 창으로 열리는 것은 내가 현재 보고 있는 페이지에서 벗어난 것은 아니기 때문에 나는 페이지가 이동되었다고 보지 않는데, 이 라이브러리에서는 페이지가 이동되었다고 보는 것이었다. 이 외에도 특정 경우에는 페이지 이탈이 되어야 하는 경우에도 페이지 이탈이 안되는 경우도 있었다...ㅎ
 이 라이브러리를 고쳐서 사용하는 방향도 잠깐 생각해봤는데, 해당 기능을 구현할 수 있는 시간이 많지 않아서 다른 방법을 찾아보기로 했다.
