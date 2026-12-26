@@ -1,6 +1,6 @@
 export interface ISearchItem {
   /** 결과에 그대로 보여 주는 글의 종류 */
-  type: "글" | "TIL";
+  type: "글" | "짧은 글" | "TIL";
   title: string;
   /** YYYY-MM-DD */
   date: string;
