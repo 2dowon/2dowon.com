@@ -64,14 +64,14 @@ const Profile = ({ className = "" }: { className?: string }) => {
       <div className="flex flex-col items-center">
         <p className="text-2xl font-semibold text-black">이도원</p>
 
-        <div className="mt-[1rem] flex space-x-[1rem]">
-          {contactsMap.map(({ key, link, tooltipText, iconClassName }) => {
-            const isInternal = link.startsWith("/");
+        <TooltipProvider delayDuration={0}>
+          <div className="mt-[1rem] flex space-x-[1rem]">
+            {contactsMap.map(({ key, link, tooltipText, iconClassName }) => {
+              const isInternal = link.startsWith("/");
 
-            return (
-              <TooltipProvider key={key} delayDuration={0}>
-                <Tooltip>
-                  <TooltipTrigger>
+              return (
+                <Tooltip key={key}>
+                  <TooltipTrigger asChild>
                     <Link
                       href={link}
                       aria-label={tooltipText}
@@ -88,10 +88,10 @@ const Profile = ({ className = "" }: { className?: string }) => {
                     <p>{tooltipText}</p>
                   </TooltipContent>
                 </Tooltip>
-              </TooltipProvider>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+        </TooltipProvider>
       </div>
     </div>
   );
