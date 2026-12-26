@@ -1,3 +1,4 @@
+import * as articleComponents from "@/components/article";
 import AutoLink from "@/components/common/AutoLink";
 import { slugify } from "@/utils/toc.util";
 import { evaluate } from "@mdx-js/mdx";
@@ -56,6 +57,7 @@ const components: MDXComponents = {
   img: CustomImage,
   hr: () => <hr className="my-[3rem]" />,
   Callout,
+  ...articleComponents,
 };
 
 const prettyCodeOptions: Options = {
