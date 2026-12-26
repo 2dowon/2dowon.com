@@ -4,7 +4,7 @@ import Header from "@/components/layout/Header";
 import "@/styles/global.css";
 import { baseUrl, rssPath } from "@/utils/const/url.const";
 import type { Metadata } from "next";
-import { siteConfig } from "./config";
+import { baseOpenGraph, siteConfig } from "./config";
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
@@ -18,14 +18,7 @@ export const metadata: Metadata = {
     canonical: "./",
     types: { "application/rss+xml": rssPath },
   },
-  openGraph: {
-    title: siteConfig.title,
-    description: siteConfig.description,
-    url: baseUrl,
-    siteName: siteConfig.title,
-    locale: "ko-KR",
-    type: "website",
-  },
+  openGraph: { ...baseOpenGraph, type: "website" },
   robots: {
     index: true,
     follow: true,

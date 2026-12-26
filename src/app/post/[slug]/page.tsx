@@ -1,13 +1,13 @@
 import "@/styles/code.css";
 import "@/styles/prose.css";
 
+import { baseOpenGraph } from "@/app/config";
 import Giscus from "@/components/Giscus";
 import CustomMDX from "@/components/mdx/CustomMdx";
 import AuthorCard from "@/components/post/AuthorCard";
 import RelatedPosts from "@/components/post/RelatedPosts";
 import TableOfContents from "@/components/post/TableOfContents";
 import TagList from "@/components/post/TagList";
-import { baseUrl } from "@/utils/const/url.const";
 import { formatDate } from "@/utils/date.util";
 import { getPost, getPosts, getReadingMinutes } from "@/utils/mdx.utils";
 import { getTableOfContents } from "@/utils/toc.util";
@@ -36,16 +36,12 @@ export async function generateMetadata({ params }: IPostPageProps) {
     title,
     description,
     openGraph: {
+      ...baseOpenGraph,
+      // 비워 두면 "| 2dowon"이 붙은 제목이 들어간다
       title,
-      description,
       type: "article",
       publishedTime,
-      url: `${baseUrl}/post/${slug}`,
-      images: [
-        {
-          url: thumbnail,
-        },
-      ],
+      images: [{ url: thumbnail }],
     },
   };
 }
