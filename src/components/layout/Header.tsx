@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "../common/Image";
+import SearchButton from "../search/SearchButton";
 import HeaderNav from "./HeaderNav";
 import LogoImage from "/public/static/images/logo.png";
 
@@ -17,7 +18,10 @@ const Header = () => {
           />
         </Link>
 
-        <HeaderNav />
+        <div className="flex items-center gap-x-[0.3rem]">
+          <HeaderNav />
+          <SearchButton />
+        </div>
       </div>
     </header>
   );
