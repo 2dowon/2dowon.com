@@ -6,7 +6,6 @@ import { getPosts } from "@/utils/mdx.utils";
 
 export const metadata = {
   title: "Archives",
-  //   description: "Read my archives.",
 };
 
 export default function Page() {
