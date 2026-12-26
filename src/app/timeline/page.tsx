@@ -66,12 +66,12 @@ const TimelineEntry = (item: ITimelineItem) => {
 
 export default function Page() {
   return (
-    <section className="mx-[1rem] mb-[10rem] mt-[2rem] pc:mx-auto pc:mt-[3rem] pc:w-[50rem]">
+    <section className="mx-[1rem] mt-[2rem] mb-[10rem] pc:mx-auto pc:mt-[3rem] pc:w-[50rem]">
       <Title>Timeline</Title>
 
       {getTimeline().map(({ year, items }) => (
         <section key={year} className="flex">
-          <h2 className="w-[3.5rem] shrink-0 text-lg font-bold leading-6 pc:w-[5rem]">
+          <h2 className="w-[3.5rem] shrink-0 text-lg leading-6 font-bold pc:w-[5rem]">
             {year}
           </h2>
 
@@ -84,7 +84,7 @@ export default function Page() {
                 <span
                   aria-hidden
                   className={cn(
-                    "absolute -left-[1.3rem] top-[0.45rem] h-[0.5rem] w-[0.5rem] -translate-x-1/2 rounded-full border",
+                    "absolute top-[0.45rem] -left-[1.3rem] h-[0.5rem] w-[0.5rem] -translate-x-1/2 rounded-full border",
                     HIGHLIGHT_TYPES.includes(item.type)
                       ? "border-primary-blue bg-primary-blue"
                       : "border-gray-5 bg-background",

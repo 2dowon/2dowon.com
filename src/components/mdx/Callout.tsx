@@ -51,7 +51,7 @@ const Callout = ({
         style={{ color: textColor }}
       >
         {icon}
-        {title && <span className="!my-0 pt-[0.1rem]">{title}</span>}
+        {title && <span className="my-0! pt-[0.1rem]">{title}</span>}
       </div>
 
       <div className="text-slate-900">{children}</div>

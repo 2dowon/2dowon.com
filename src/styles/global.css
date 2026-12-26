@@ -1,30 +1,39 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* 클래스는 src에서만 찾는다. 글(post)에 적힌 예제 코드까지 스타일로 만들지 않기 위해서다 */
+@import "tailwindcss" source("..");
+@import "tw-animate-css";
 
-/* ---- color palette ---- */
+@theme {
+  --breakpoint-pc: 37.5rem; /* 600px */
+
+  /* ---- color palette ---- */
+  --color-tx: #3a3a3a;
+  --color-primary-blue: #3b82f6;
+
+  --color-gray-1: #e5e7e9;
+  --color-gray-2: #ceced0;
+  --color-gray-3: #b5b7b9;
+  --color-gray-4: #a1a0a5;
+  --color-gray-5: #88898d;
+  --color-gray-6: #717276;
+
+  --color-black-4: #3b3f42;
+
+  --color-background: #fff;
+  --color-foreground: hsl(222.2 84% 4.9%);
+  --color-primary: hsl(222.2 47.4% 11.2%);
+  --color-primary-foreground: hsl(210 40% 98%);
+  --color-border: hsl(214.3 31.8% 91.4%);
+}
+
+/* ---- layout ---- */
 :root {
   --header-height: 3.75rem; /* 60px */
 
-  --text-color: #3a3a3a;
-
-  --gray1: #e5e7e9;
-  --gray2: #ceced0;
-  --gray3: #b5b7b9;
-  --gray4: #a1a0a5;
-  --gray5: #88898d;
-  --gray6: #717276;
-
-  --black4: #3b3f42;
-}
-
-@media (min-width: 600px) {
-  :root {
+  @variant pc {
     --header-height: 4.375rem; /* 70px */
   }
 }
 
-/* ---- layout ---- */
 @layer base {
   html {
     -webkit-tap-highlight-color: transparent;
@@ -33,20 +42,17 @@
     font-size: 16px;
     font-family: "Pretendard Variable";
   }
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --radius: 0.5rem;
-  }
-}
-@layer base {
+
   * {
     @apply border-border;
   }
+
   body {
     @apply bg-background text-foreground;
+  }
+
+  /* Tailwind 4부터 버튼의 기본 커서가 화살표라서 되돌린다 */
+  button:not(:disabled) {
+    cursor: pointer;
   }
 }

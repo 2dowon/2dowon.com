@@ -113,7 +113,7 @@ const BlogHistoryTabs = () => {
               {version.id} · {version.start} – {version.end ?? "지금"} ·{" "}
               {version.stack}
             </p>
-            <h2 className="mb-[0.4rem] mt-[0.2rem] text-xl font-bold tracking-tight">
+            <h2 className="mt-[0.2rem] mb-[0.4rem] text-xl font-bold tracking-tight">
               {version.title}
             </h2>
             <p className="text-base leading-relaxed">{version.description}</p>
