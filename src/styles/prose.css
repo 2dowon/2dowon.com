@@ -13,7 +13,7 @@
 }
 
 .prose .anchor:after {
-  @apply text-zinc-300 dark:text-zinc-700;
+  @apply text-zinc-300;
   content: "#";
 }
 
@@ -22,7 +22,7 @@
 }
 
 .prose a {
-  @apply underline decoration-gray-3 underline-offset-[0.25rem] transition-all dark:decoration-black-8;
+  @apply underline decoration-gray-3 underline-offset-[0.25rem] transition-all;
 }
 
 .prose img {

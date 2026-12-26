@@ -15,7 +15,7 @@ const WritingPostItem = ({
 
   return (
     <Link href={`/post/${slug}`} className="flex flex-col gap-y-[1rem]">
-      <div className="group relative aspect-video h-auto w-full overflow-hidden rounded-[0.4rem] border border-gray-2 transition-transform duration-200 hover:-translate-y-[0.7rem] dark:border-none">
+      <div className="group relative aspect-video h-auto w-full overflow-hidden rounded-[0.4rem] border border-gray-2 transition-transform duration-200 hover:-translate-y-[0.7rem]">
         <Image
           src={thumbnail}
           alt={`${title} post thumbnail`}
