@@ -3,6 +3,12 @@
 .prose pre {
   @apply text-sm;
   line-height: 1.5;
+  scrollbar-width: none;
+}
+
+/* scrollbar-width를 모르는 Safari 18.2 미만 */
+.prose pre::-webkit-scrollbar {
+  display: none;
 }
 
 figure[data-rehype-pretty-code-figure] {
@@ -10,21 +16,11 @@ figure[data-rehype-pretty-code-figure] {
 }
 
 figure[data-rehype-pretty-code-figure] pre {
-  @apply rounded-[0.4rem];
+  @apply overflow-x-auto rounded-[0.4rem] py-[1.6rem];
 }
 
 figure[data-rehype-pretty-code-figure] div[data-rehype-pretty-code-title] {
   @apply pb-[0.5rem] text-slate-500;
-}
-
-figure[data-rehype-pretty-code-figure] pre {
-  overflow-x: auto;
-  scrollbar-width: none;
-  @apply py-[1.6rem];
-}
-
-figure[data-rehype-pretty-code-figure] pre::-webkit-scrollbar {
-  scrollbar-width: none;
 }
 
 figure[data-rehype-pretty-code-figure] pre [data-line] {
@@ -63,13 +59,4 @@ code span[data-highlighted-line] {
 
 :not(pre) > p > code {
   @apply mx-[0.2rem] rounded-sm border px-[0.4rem] py-[0.1rem];
-}
-
-pre::-webkit-scrollbar {
-  display: none;
-}
-
-pre {
-  -ms-overflow-style: none; /* IE and Edge */
-  scrollbar-width: none; /* Firefox  */
 }
