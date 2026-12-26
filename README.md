@@ -42,10 +42,28 @@ thumbnail: "/static/images/post/writing/글-주소-cover.png"
 - 새 태그의 표시 이름은 `src/data/tag.const.ts`에 추가합니다. 없으면 소문자로 보입니다.
 - `<Callout type="note" title="제목">`으로 강조 상자를 넣을 수 있습니다. `type`은 `note`, `tip`, `quote`, `danger` 중 하나입니다.
 
+## 짧은 글 쓰기
+
+`note` 폴더에 `글-주소.mdx` 파일을 만듭니다. 폴더가 없으면 새로 만듭니다. 파일 이름이 그대로 `/notes/글-주소`가 됩니다.
+
+```mdx
+---
+title: "글 제목"
+date: "2025-03-17"
+---
+
+본문
+```
+
+- 요약과 썸네일은 필요 없습니다. `tags`는 넣고 싶을 때만 `["react"]`처럼 적습니다.
+- `title`이나 `date`가 빠지거나 `date`가 따옴표로 감싼 `YYYY-MM-DD`가 아니면 빌드가 멈춥니다.
+- `/notes`와 Timeline에 보이고, RSS에는 들어가지 않습니다.
+
 ## 폴더 구조
 
 ```
 post/            글 (MDX)
+note/            짧은 글 (MDX)
 public/static/   이미지
 src/
   app/           페이지, RSS, 사이트맵

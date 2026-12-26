@@ -3,10 +3,19 @@ import { activities, careers, educations, projects } from "@/data/resume.const";
 import { talks } from "@/data/talks.const";
 import { tilPosts } from "@/data/tilPosts.const";
 import { getPosts, getReadingMinutes } from "./mdx.utils";
+import { getNotes } from "./note.util";
 
 export interface ITimelineItem {
   type:
-    "글" | "TIL" | "경력" | "프로젝트" | "활동" | "학업" | "발표" | "블로그";
+    | "글"
+    | "짧은 글"
+    | "TIL"
+    | "경력"
+    | "프로젝트"
+    | "활동"
+    | "학업"
+    | "발표"
+    | "블로그";
   /** YYYY-MM 또는 YYYY-MM-DD */
   date: string;
   title: string;
@@ -53,6 +62,13 @@ export function getTimeline(): ITimelineYear[] {
       date: metadata.date,
       title: metadata.title,
       href: `/post/${slug}`,
+      readingMinutes: getReadingMinutes(content),
+    })),
+    ...getNotes().map(({ slug, metadata, content }): ITimelineItem => ({
+      type: "짧은 글",
+      date: metadata.date,
+      title: metadata.title,
+      href: `/notes/${slug}`,
       readingMinutes: getReadingMinutes(content),
     })),
     ...getTilItems(),

@@ -1,13 +1,16 @@
+import AutoLink from "@/components/common/AutoLink";
 import { formatYYMMDD } from "@/utils/date.util";
-import { IPost } from "@/utils/interfaces/mdx.interface";
-import Link from "next/link";
 
-const ArchivePostItem = ({ post }: { post: IPost }) => {
-  const { slug, metadata } = post;
-  const { title, date } = metadata;
+interface IArchivePostItemProps {
+  href: string;
+  title: string;
+  /** YYYY-MM-DD */
+  date: string;
+}
 
+const ArchivePostItem = ({ href, title, date }: IArchivePostItemProps) => {
   return (
-    <Link href={`/post/${slug}`}>
+    <AutoLink href={href}>
       <div className="group flex items-center justify-between text-black-4">
         <p className="text-base break-all underline-offset-4 group-hover:underline">
           {title}
@@ -16,7 +19,7 @@ const ArchivePostItem = ({ post }: { post: IPost }) => {
           {formatYYMMDD(date)}
         </p>
       </div>
-    </Link>
+    </AutoLink>
   );
 };
 

@@ -13,6 +13,10 @@ export const siteConfig = {
       path: "/archives",
     },
     {
+      label: "Notes",
+      path: "/notes",
+    },
+    {
       label: "About",
       path: "/about",
     },

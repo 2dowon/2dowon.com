@@ -18,6 +18,7 @@ const nextConfig = {
   // 본문 이미지의 크기는 빌드할 때만 읽으므로 서버 함수에 public을 담지 않는다
   outputFileTracingExcludes: {
     "/post/*": ["./public/**/*"],
+    "/notes/*": ["./public/**/*"],
   },
 };
 
