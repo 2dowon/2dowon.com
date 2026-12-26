@@ -1,7 +1,7 @@
 import "@/styles/code.css";
 import "@/styles/prose.css";
 
-import { baseOpenGraph } from "@/app/config";
+import { baseOpenGraph } from "@/data/site.const";
 import Giscus from "@/components/Giscus";
 import CustomMDX from "@/components/mdx/CustomMdx";
 import AuthorCard from "@/components/post/AuthorCard";

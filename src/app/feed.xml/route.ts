@@ -1,5 +1,5 @@
-import { siteConfig } from "@/app/config";
-import { baseUrl, rssPath } from "@/utils/const/url.const";
+import { siteConfig } from "@/data/site.const";
+import { baseUrl, rssPath } from "@/data/url.const";
 import { getPosts } from "@/utils/mdx.utils";
 
 export const dynamic = "force-static";

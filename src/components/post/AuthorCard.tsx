@@ -1,4 +1,4 @@
-import { careers } from "@/app/about/resume.const";
+import { careers } from "@/data/resume.const";
 import Image from "@/components/common/Image";
 import { cn } from "@/lib/utils";
 import {
@@ -6,7 +6,7 @@ import {
   linkedinLink,
   profileImageLink,
   rssPath,
-} from "@/utils/const/url.const";
+} from "@/data/url.const";
 import Link from "next/link";
 
 const authorLinks = [

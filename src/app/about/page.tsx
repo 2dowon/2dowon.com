@@ -11,7 +11,7 @@ import {
   projects,
   skills,
   type IHistoryItem,
-} from "./resume.const";
+} from "@/data/resume.const";
 
 export const metadata = {
   title: "About",

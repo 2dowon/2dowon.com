@@ -2,7 +2,7 @@ import Title from "@/components/common/Title";
 import PageContainer from "@/components/layout/PageContainer";
 import ArchivePostList from "@/components/post/ArchivePostList";
 import TagFilter from "@/components/post/TagFilter";
-import { getTagLabel } from "@/utils/const/tag.const";
+import { getTagLabel } from "@/data/tag.const";
 import { getPostsByTag, getTags } from "@/utils/mdx.utils";
 import { notFound } from "next/navigation";
 

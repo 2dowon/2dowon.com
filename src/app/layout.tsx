@@ -2,9 +2,9 @@ import VisitAnalytics from "@/components/common/VisitAnalytics";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import "@/styles/global.css";
-import { baseUrl, rssPath } from "@/utils/const/url.const";
+import { baseUrl, rssPath } from "@/data/url.const";
 import type { Metadata } from "next";
-import { baseOpenGraph, siteConfig } from "./config";
+import { baseOpenGraph, siteConfig } from "@/data/site.const";
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),

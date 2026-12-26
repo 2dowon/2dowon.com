@@ -9,7 +9,7 @@ import {
   githubLink,
   linkedinLink,
   profileImageLink,
-} from "@/utils/const/url.const";
+} from "@/data/url.const";
 import Image from "../common/Image";
 import AutoLink from "./AutoLink";
 import ContactIcon from "./ContactIcon";

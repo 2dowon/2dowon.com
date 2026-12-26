@@ -1,11 +1,7 @@
-import {
-  activities,
-  careers,
-  educations,
-  projects,
-} from "@/app/about/resume.const";
-import { blogVersions } from "@/app/blog-history/blogHistory.const";
-import { tilPosts } from "@/app/timeline/tilPosts.const";
+import { activities, careers, educations, projects } from "@/data/resume.const";
+import { blogVersions } from "@/data/blogHistory.const";
+import { talks } from "@/data/talks.const";
+import { tilPosts } from "@/data/tilPosts.const";
 import { getPosts, getReadingMinutes } from "./mdx.utils";
 
 export interface ITimelineItem {
@@ -25,15 +21,6 @@ export interface ITimelineYear {
   year: string;
   items: ITimelineItem[];
 }
-
-const talks: ITimelineItem[] = [
-  {
-    type: "발표",
-    date: "2025-03-08",
-    title: "쑥떡쑥떡 컨퍼런스",
-    href: "/post/metoring-as-a-non-technical-developer",
-  },
-];
 
 /** 한 달에 TIL이 이보다 많으면 한 줄로 접는다 */
 const MAX_TIL_PER_MONTH = 3;
@@ -132,7 +119,7 @@ export function getTimeline(): ITimelineYear[] {
         title: `${platform} 블로그 시작`,
         href: `/blog-history?tab=${id}`,
       })),
-    ...talks,
+    ...talks.map((talk) => ({ type: "발표" as const, ...talk })),
   ].sort((a, b) => b.date.localeCompare(a.date));
 
   const yearMap = new Map<string, ITimelineItem[]>();

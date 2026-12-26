@@ -3,7 +3,7 @@
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import { useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
-import { blogVersions } from "./blogHistory.const";
+import { blogVersions } from "@/data/blogHistory.const";
 import BlogLivePreview from "./BlogLivePreview";
 
 const BlogHistoryTabs = () => {

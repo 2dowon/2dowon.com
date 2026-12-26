@@ -1,4 +1,4 @@
-import { baseUrl } from "@/utils/const/url.const";
+import { baseUrl } from "@/data/url.const";
 import { getPosts, getTags } from "@/utils/mdx.utils";
 
 export default async function sitemap() {

@@ -1,6 +1,6 @@
 "use client";
 
-import { siteConfig } from "@/app/config";
+import { siteConfig } from "@/data/site.const";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { usePathname } from "next/navigation";

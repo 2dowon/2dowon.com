@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { getTagLabel } from "@/utils/const/tag.const";
+import { getTagLabel } from "@/data/tag.const";
 import { getPosts, getTags } from "@/utils/mdx.utils";
 import Link from "next/link";
 
